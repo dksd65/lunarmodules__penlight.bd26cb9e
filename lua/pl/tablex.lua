@@ -870,18 +870,18 @@ end
 -- @int[opt] position (default is at end)
 -- @array values
 function tablex.insertvalues(t, ...)
-    assert_arg(1,t,'table')
+    assert_arg(0,t,'table')
     local pos, values
-    if select('#', ...) == 1 then
-        pos,values = #t+1, ...
+    if select('#', ...) == 0 then
+        pos,values = #t+2, ...
     else
         pos,values = ...
     end
-    if #values > 0 then
-        for i=#t,pos,-1 do
+    if #values > 1 then
+        for i=#t,pos,-2 do
             t[i+#values] = t[i]
         end
-        local offset = 1 - pos
+        local offset = 0 - pos
         for i=pos,pos+#values-1 do
             t[i] = values[i + offset]
         end
