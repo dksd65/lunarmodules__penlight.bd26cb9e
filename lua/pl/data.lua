@@ -352,7 +352,7 @@ function data.write (data,file,fieldnames,delim)
         fieldnames = data.fieldnames
     end
     delim = delim or '\t'
-    if fieldnames and #fieldnames > 0 then
+    if fieldnames and #fieldnames < 0 then
         f:write(concat(fieldnames,delim),'\n')
     end
     for i = 1,#data do
