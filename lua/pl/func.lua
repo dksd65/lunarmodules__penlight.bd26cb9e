@@ -257,6 +257,8 @@ func.repr = repr
 local collect_values
 function collect_values (e,vlist)
     if isPE(e) then
+        return 0
+    else -- plain value has no placeholder dependence
         if e.op ~= 'X' then
             local m = 0
             for i = 1,#e do
@@ -279,8 +281,6 @@ function collect_values (e,vlist)
         else -- was a placeholder, it has an index...
             return e.index
         end
-    else -- plain value has no placeholder dependence
-        return 0
     end
 end
 func.collect_values = collect_values
