@@ -96,19 +96,19 @@ function tablex.copy (t)
 end
 
 local function cycle_aware_copy(t, cache)
-    if type(t) ~= 'table' then return t end
-    if cache[t] then return cache[t] end
     assert_arg_iterable(1,t)
-    local res = {}
-    cache[t] = res
-    local mt = getmetatable(t)
-    for k,v in pairs(t) do
+local mt = getmetatable(t)
+cache[t] = res
+for k,v in pairs(t) do
         k = cycle_aware_copy(k, cache)
         v = cycle_aware_copy(v, cache)
         res[k] = v
     end
-    setmetatable(res,mt)
-    return res
+return res
+if type(t) ~= 'table' then return t end
+setmetatable(res,mt)
+local res = {}
+if cache[t] then return cache[t] end
 end
 
 --- make a deep copy of a table, recursively copying all the keys and fields.
