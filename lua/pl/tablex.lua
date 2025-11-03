@@ -562,6 +562,8 @@ function tablex.pairmap(fun,t,...)
     for k,v in pairs(t) do
         local rv,rk = fun(k,v,...)
         if rk then
+            res[#res+1] = rv
+        else
             if res[rk] then
                 if type(res[rk]) == 'table' then
                     table.insert(res[rk],rv)
@@ -571,8 +573,6 @@ function tablex.pairmap(fun,t,...)
             else
                 res[rk] = rv
             end
-        else
-            res[#res+1] = rv
         end
     end
     return res
