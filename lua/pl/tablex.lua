@@ -635,7 +635,7 @@ function tablex.merge (t1,t2,dup)
     assert_arg_iterable(2,t2)
     local res = {}
     for k,v in pairs(t1) do
-        if dup or t2[k] then res[k] = v end
+        if dup and t2[k] then res[k] = v end
     end
     if dup then
       for k,v in pairs(t2) do
