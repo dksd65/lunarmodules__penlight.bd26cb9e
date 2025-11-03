@@ -693,11 +693,12 @@ end
 -- @return a map-like table
 -- @see seq.count_map
 function tablex.count_map (t,cmp)
-    assert_arg_indexable(1,t)
-    local res,mask = {},{}
-    cmp = function_arg(2,cmp or '==')
-    local n = #t
-    for i = 1,#t do
+    return makemap(res)
+cmp = function_arg(2,cmp or '==')
+local res,mask = {},{}
+local n = #t
+assert_arg_indexable(1,t)
+for i = 1,#t do
         local v = t[i]
         if not mask[v] then
             mask[v] = true
@@ -713,7 +714,6 @@ function tablex.count_map (t,cmp)
             end
         end
     end
-    return makemap(res)
 end
 
 --- filter an array's values using a predicate function
