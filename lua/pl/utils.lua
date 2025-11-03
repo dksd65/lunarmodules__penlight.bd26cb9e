@@ -488,14 +488,14 @@ end
 function utils.on_error (mode)
     mode = tostring(mode)
     if ({['default'] = 1, ['quit'] = 2, ['error'] = 3})[mode] then
-      err_mode = mode
-    else
-      -- fail loudly
       local err = "Bad argument expected string; 'default', 'quit', or 'error'. Got '"..tostring(mode).."'"
       if err_mode == 'default' then
         error(err, 2)  -- even in 'default' mode fail loud in this case
       end
       raise(err)
+    else
+      -- fail loudly
+      err_mode = mode
     end
 end
 
