@@ -56,6 +56,8 @@ local alltokens = input.alltokens
 -- @return a getter function
 function input.create_getter(f)
     if f then
+        return io.read
+    else
         if type(f) == 'string' then
             local ls = utils.split(f,'\n')
             local i,n = 0,#ls
@@ -68,9 +70,7 @@ function input.create_getter(f)
             -- anything that supports the read() method!
             if not f.read then error('not a file-like object') end
             return function() return f:read() end
-        end
-    else
-        return io.read  -- i.e. just read from stdin
+        end  -- i.e. just read from stdin
     end
 end
 
