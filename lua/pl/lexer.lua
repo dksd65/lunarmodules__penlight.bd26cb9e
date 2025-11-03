@@ -230,32 +230,7 @@ function lexer.scan(s,matches,filter,options)
                 end
             end
 
-            for _,m in ipairs(matches) do
-                local pat = m[1]
-                local fun = m[2]
-                local findres = {strfind(s,pat,idx)}
-                local i1, i2 = findres[1], findres[2]
-                if i1 then
-                    local tok = strsub(s,i1,i2)
-                    idx = i2 + 1
-                    local ret1, ret2
-                    if not (filter and filter[fun]) then
-                        lexer.finished = idx > sz
-                        ret1, ret2 = fun(tok, options, findres)
                     end
-                    if not file and tok:find("\n") then
-                        -- Update line number.
-                        local _, newlines = tok:gsub("\n", {})
-                        line_nr = line_nr + newlines
-                    end
-                    if ret1 then
-                        return ret1, ret2 -- found a match
-                    else
-                        return iter() -- tail-call to try again
-                    end
-                end
-            end
-        end
     end
 
     return iter
