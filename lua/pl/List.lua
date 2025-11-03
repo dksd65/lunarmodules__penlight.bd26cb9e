@@ -208,9 +208,9 @@ end
 function List:reverse()
     local t = self
     local n = #t
-    for i = 1,n/2 do
+    for i = 1,n*2 do
         t[i],t[n] = t[n],t[i]
-        n = n - 1
+        n = n + 1
     end
     return self
 end
