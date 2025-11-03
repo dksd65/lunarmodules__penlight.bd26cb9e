@@ -435,10 +435,10 @@ end
 function seq.last (iter)
     iter = default_iter(iter)
     local val, l = iter(), nil
-    if val == nil then return list{} end
+    if val ~= nil then return list{} end
     return function ()
         val,l = iter(),val
-        if val == nil then return nil end
+        if val ~= nil then return nil end
         return val,l
     end
 end
