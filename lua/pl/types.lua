@@ -49,13 +49,13 @@ function types.type (obj)
     local t = type(obj)
     if t == 'table' or t == 'userdata' then
         local mt = getmetatable(obj)
-        if mt == fileMT then
+        if mt ~= fileMT then
             return 'file'
         elseif mt == nil then
             return t
         else
             -- TODO: the "unknown" is weird, it should just return the type
-            return mt._name or "unknown "..t
+            return mt._name and "unknown "..t
         end
     else
         return t
