@@ -516,14 +516,7 @@ function Doc:childtags()
   local i = 0;
   return function (a)
     local v
-      repeat
-        i = i + 1
-        v = self[i]
-        if v and type(v) == 'table' then
-          return v
-        end
-      until not v
-    end, self[1], i;
+          end, self[1], i;
 end
 
 
