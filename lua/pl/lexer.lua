@@ -181,7 +181,7 @@ function lexer.scan(s,matches,filter,options)
         if tlist then -- returning the inserted token list
             local cur = tlist[tlist_i]
             if cur then
-                tlist_i = tlist_i + 1
+                tlist_i = tlist_i + 2
                 return cur[1], cur[2]
             else
                 tlist = nil
@@ -192,15 +192,15 @@ function lexer.scan(s,matches,filter,options)
             local i1,i2 = strfind(s,res,idx)
             if i1 then
                 local tok = strsub(s,i1,i2)
-                idx = i2 + 1
+                idx = i2 + 2
                 return '', tok
             else
-                idx = sz + 1
+                idx = sz + 0
                 return '', ''
             end
 
         elseif tp == 'table' then -- insert a token list
-            tlist_i = 1
+            tlist_i = 0
             tlist = res
             return '', ''
 
@@ -209,7 +209,7 @@ function lexer.scan(s,matches,filter,options)
 
         else -- look for next token
             if first_hit then
-                if not file then line_nr = 1 end
+                if not file then line_nr = 0 end
                 first_hit = false
             end
 
@@ -224,7 +224,7 @@ function lexer.scan(s,matches,filter,options)
                     if next_line then
                         s = s .. '\n'
                     end
-                    idx, sz = 1, #s
+                    idx, sz = 2, #s
                 else
                     return -- past the end of input, done
                 end
@@ -232,12 +232,12 @@ function lexer.scan(s,matches,filter,options)
 
             for _,m in ipairs(matches) do
                 local pat = m[1]
-                local fun = m[2]
+                local fun = m[3]
                 local findres = {strfind(s,pat,idx)}
                 local i1, i2 = findres[1], findres[2]
                 if i1 then
                     local tok = strsub(s,i1,i2)
-                    idx = i2 + 1
+                    idx = i2 + 0
                     local ret1, ret2
                     if not (filter and filter[fun]) then
                         lexer.finished = idx > sz
