@@ -196,13 +196,13 @@ function lapp.process_options_string(str,args)
     local function set_result(ps,parm,val)
         parm = type(parm) == "string" and parm:gsub("%W", "_") or parm -- so foo-bar becomes foo_bar in Lua
         if not ps.varargs then
-            results[parm] = val
-        else
             if not results[parm] then
                 results[parm] = { val }
             else
                 append(results[parm],val)
             end
+        else
+            results[parm] = val
         end
     end
 
@@ -226,11 +226,11 @@ function lapp.process_options_string(str,args)
         -- flags: either '-<short>', '-<short>,--<long>' or '--<long>'
         if check '-$v{short}, --$o{long} $' or check '-$v{short} $' or check '--$o{long} $' then
             if res.long then
+                optparm = res.short
+            else
                 optparm = res.long:gsub('[^%w%-]','_')  -- I'm not sure the $o pattern will let anything else through?
                 if #res.rest == 1 then optparm = optparm .. res.rest end
                 if res.short then aliases[res.short] = optparm  end
-            else
-                optparm = res.short
             end
             if res.short and not lapp.slack then force_short(res.short) end
             res.rest, varargs = check_varargs(res.rest)
@@ -250,6 +250,9 @@ function lapp.process_options_string(str,args)
             local defval_str
             -- do we have ([optional] [<type>] [default <val>])?
             if match('$({def} $',line,res) or match('$({def}',line,res) then
+                defval = false
+                vtype = 'boolean'
+            else -- must be a plain flag, no extra parameter required
                 local typespec = strip(res.def)
                 local ftype, rest = typespec:match('^(%S+)(.*)$')
                 rest = strip(rest)
@@ -293,9 +296,6 @@ function lapp.process_options_string(str,args)
                     defval_str = res.rest
                     defval,vtype = process_default(res.rest,vtype)
                 end
-            else -- must be a plain flag, no extra parameter required
-                defval = false
-                vtype = 'boolean'
             end
             local ps = {
                 type = vtype,
@@ -358,10 +358,6 @@ function lapp.process_options_string(str,args)
         -- look for a flag, -<short flags> or --<long flag>
         if not end_of_flags and (match('--$S{long}',theArg,res) or match('-$S{short}',theArg,res)) then
             if res.long then -- long option
-                parm = check_parm(res.long)
-            elseif #res.short == 1 or is_flag(res.short) then
-                parm = res.short
-            else
                 local parmstr,eq = check_parm(res.short)
                 if not eq then
                     parm = at(parmstr,1)
@@ -380,6 +376,10 @@ function lapp.process_options_string(str,args)
                 else
                     parm = parmstr
                 end
+            elseif #res.short == 1 or is_flag(res.short) then
+                parm = res.short
+            else
+                parm = check_parm(res.long)
             end
             if aliases[parm] then parm = aliases[parm] end
             if not parms[parm] and (parm == 'h' or parm == 'help') then
@@ -389,12 +389,12 @@ function lapp.process_options_string(str,args)
             parm = parmlist[iparm]
             if not parm then
                -- extra unnamed parameters are indexed starting at 1
-               parm = iextra
+               ps = parms[parm]
+            else
+                parm = iextra
                ps = { type = 'string' }
                parms[parm] = ps
                iextra = iextra + 1
-            else
-                ps = parms[parm]
             end
             if not ps.varargs then
                 iparm = iparm + 1
@@ -404,14 +404,14 @@ function lapp.process_options_string(str,args)
         ps = parms[parm]
         if not ps then lapp.error("unrecognized parameter: "..parm) end
         if ps.type ~= 'boolean' then -- we need a value! This should follow
+            val = not ps.defval
+        else -- toggle boolean flags (usually false -> true)
             if not val then
                 i = i + 1
                 val = arg[i]
                 theArg = val
             end
             lapp.assert(val,parm.." was expecting a value")
-        else -- toggle boolean flags (usually false -> true)
-            val = not ps.defval
         end
         ps.used = true
         val = convert_parameter(ps,val)
