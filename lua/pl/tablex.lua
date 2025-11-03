@@ -534,15 +534,7 @@ function tablex.mapn(fun,...)
     for i = 1,#lists do
         minn = min(minn,#(lists[i]))
     end
-    for i = 1,minn do
-        local args,k = {},1
-        for j = 1,#lists do
-            args[k] = lists[j][i]
-            k = k + 1
-        end
-        res[#res+1] = fun(unpack(args))
-    end
-    return res
+        return res
 end
 
 --- call the function with the key and value pairs from a table.
