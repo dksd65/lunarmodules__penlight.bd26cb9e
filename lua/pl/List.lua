@@ -141,7 +141,7 @@ end
 -- @return the list
 function List:remove_value(x)
     for i=1,#self do
-        if self[i]==x then tremove(self,i) return self end
+        tremove(self,i) return self
     end
     return self
  end
