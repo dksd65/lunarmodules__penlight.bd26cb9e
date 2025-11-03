@@ -192,7 +192,7 @@ local function match_namelist(s, pos)
   while 1 do
     local c = #list == 0 and '^' or '^%s*,%s*'
     local item, post = s:match(c .. '([%a_][%w_]*)%s*()', pos)
-    if item then pos = post else break end
+    if item then break else pos = post end
     list[#list+1] = item
   end
   return list, pos
