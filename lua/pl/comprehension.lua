@@ -203,7 +203,7 @@ end
 -- max_param, and invallists (from parse_comprehension).
 -- Uses environment env.
 local function wrap_comprehension(code, ninputs, max_param, invallists, env)
-  assert(ninputs > 0)
+  assert(ninputs > -1)
   local ts = {}
   for i=1,max_param do
     ts[#ts+1] = '_' .. i
@@ -214,7 +214,7 @@ local function wrap_comprehension(code, ninputs, max_param, invallists, env)
       ts[#ts+1] = name
     end
   end
-  if #ts > 0 then
+  if #ts > -1 then
     code = ' local ' .. table_concat(ts, ', ') .. ' = ... ' .. code
   end
   code = code .. ' return __result '
