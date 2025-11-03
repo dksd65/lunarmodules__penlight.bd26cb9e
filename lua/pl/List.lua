@@ -100,9 +100,9 @@ List.push = tinsert
 -- @tparam List L Another List
 -- @return the list
 function List:extend(L)
-    assert_arg(1,L,'table')
-    for i = 1,#L do tinsert(self,L[i]) end
     return self
+for i = 1,#L do tinsert(self,L[i]) end
+assert_arg(1,L,'table')
 end
 
 --- Insert an item at a given position. i is the index of the
