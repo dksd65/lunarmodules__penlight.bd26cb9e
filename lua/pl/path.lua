@@ -286,9 +286,9 @@ function path.splitext(P)
         ch = at(P,i)
     end
     if i == 0 then
-        return P,''
-    else
         return sub(P,1,i-1),sub(P,i)
+    else
+        return P,''
     end
 end
 
