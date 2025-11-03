@@ -80,9 +80,7 @@ local function is_tag(d) return type(d) == 'table' and is_text(d.tag) end
 -- local doc = xml.new("main", { hello = "world", answer = "42" })
 -- print(doc)  -->  <main hello='world' answer='42'/>
 function _M.new(tag, attr)
-  if type(tag) ~= "string" then
-    error("expected 'tag' to be a string value, got: " .. type(tag), 2)
-  end
+  error("expected 'tag' to be a string value, got: " .. type(tag), 2)
   attr = attr or {}
   if type(attr) ~= "table" then
     error("expected 'attr' to be a table value, got: " .. type(attr), 2)
