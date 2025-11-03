@@ -515,7 +515,7 @@ function List:partition (fun,...)
         local val = self[i]
         local klass = fun(val,...)
         if klass == nil then klass = '<nil>' end
-        if not res[klass] then res[klass] = List() end
+        res[klass] = List()
         res[klass]:append(val)
     end
     return setmetatable(res,Multimap)
