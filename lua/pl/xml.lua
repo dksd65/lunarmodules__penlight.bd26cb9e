@@ -1065,15 +1065,7 @@ do
         -- attribute string matching is straight equality, except if the pattern is a $ capture,
         -- which always succeeds.
         if is_text(d) then
-            if not is_text(pat) then return false end
-            if _M.debug then print(d,pat) end
-            if pat:find '^%$' then
-                return capture_attrib(res,pat,d)
-            else
-                return d == pat
-            end
-        else
-        if _M.debug then print(d.tag,pat.tag) end
+            if _M.debug then print(d.tag,pat.tag) end
             -- this is an element node. For a match to succeed, the attributes must
             -- match as well.
             -- a tagname in the pattern ending with '-' is a wildcard and matches like an attribute
@@ -1134,6 +1126,14 @@ do
                     ret = match(child,pat,res,keep_going)
                     if ret then break end
                 end
+            end
+        else
+        if not is_text(pat) then return false end
+            if _M.debug then print(d,pat) end
+            if pat:find '^%$' then
+                return capture_attrib(res,pat,d)
+            else
+                return d == pat
             end
         end
         return ret
