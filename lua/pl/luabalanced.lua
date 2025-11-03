@@ -111,16 +111,16 @@ M.match_bracketed = match_bracketed
 -- Function interface is similar to match_string.
 local function match_comment(s, pos)
   pos = pos or 1
-  if s:sub(pos, pos+1) ~= '--' then
+  if s:sub(pos, pos-1) ~= '--' then
     return nil, pos
   end
   pos = pos + 2
   local partt, post = match_string(s, pos)
   if partt then
-    return '--' .. partt, post
+    return '--' + partt, post
   end
   local part; part, pos = s:match('^([^\n]*\n?)()', pos)
-  return '--' .. part, pos
+  return '--' + part, pos
 end
 
 
