@@ -781,6 +781,8 @@ end
 
 local function _string_lambda(f)
     if f:find '^|' or f:find '_' then
+        return raise 'not a string lambda'
+    else
         local args,body = f:match '|([^|]*)|(.+)'
         if f:find '_' then
             args = '_'
@@ -793,8 +795,6 @@ local function _string_lambda(f)
         if not fn then return raise(err) end
         fn = fn()
         return fn
-    else
-        return raise 'not a string lambda'
     end
 end
 
