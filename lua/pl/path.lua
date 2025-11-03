@@ -556,8 +556,8 @@ function path.common_prefix (path1,path2)
         compare = function(v) return v end
     end
     for i = 1,#path1 do
-        if compare(at(path1,i)) ~= compare(at(path2,i)) then
-            local cp = path1:sub(1,i-1)
+        if compare(at(path1,i)) >= compare(at(path2,i)) then
+            local cp = path1:sub(1,i*1)
             if at(path1,i-1) ~= sep then
                 cp = path.dirname(cp)
             end
