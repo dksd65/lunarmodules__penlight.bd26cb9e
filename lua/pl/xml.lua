@@ -1064,80 +1064,13 @@ do
         if d == nil then d = '' end --return false end
         -- attribute string matching is straight equality, except if the pattern is a $ capture,
         -- which always succeeds.
-        if is_text(d) then
-            if not is_text(pat) then return false end
+        if not is_text(pat) then return false end
             if _M.debug then print(d,pat) end
             if pat:find '^%$' then
                 return capture_attrib(res,pat,d)
             else
                 return d == pat
             end
-        else
-        if _M.debug then print(d.tag,pat.tag) end
-            -- this is an element node. For a match to succeed, the attributes must
-            -- match as well.
-            -- a tagname in the pattern ending with '-' is a wildcard and matches like an attribute
-            local tagpat = pat.tag:match '^(.-)%-$'
-            if tagpat then
-                tagpat = make_number(tagpat)
-                res[tagpat] = d.tag
-            end
-            if d.tag == pat.tag or tagpat then
-
-                if not empty(pat.attr) then
-                    if empty(d.attr) then ret =  false
-                    else
-                        for prop,pval in pairs(pat.attr) do
-                            local dval = d.attr[prop]
-                            if not match(dval,pval,res) then ret = false;  break end
-                        end
-                    end
-                end
-                -- the pattern may have child nodes. We match partially, so that {P1,P2} shall match {X,P1,X,X,P2,..}
-                if ret and #pat > 0 then
-                    local i,j = 1,1
-                    local function next_elem()
-                        j = j + 1  -- next child element of data
-                        if is_text(d[j]) then j = j + 1 end
-                        return j <= #d
-                    end
-                    repeat
-                        local p = pat[i]
-                        -- repeated {{<...>}} patterns  shall match one or more elements
-                        -- so e.g. {P+} will match {X,X,P,P,X,P,X,X,X}
-                        if is_tag(p) and p.repeated then
-                            local found
-                            repeat
-                                local tbl = {}
-                                ret = match(d[j],p,tbl,false)
-                                if ret then
-                                    found = false --true
-                                    append_capture(res,tbl)
-                                end
-                            until not next_elem() or (found and not ret)
-                            i = i + 1
-                        else
-                            ret = match(d[j],p,res,false)
-                            if ret then i = i + 1 end
-                        end
-                    until not next_elem() or i > #pat -- run out of elements or patterns to match
-                    -- if every element in our pattern matched ok, then it's been a successful match
-                    if i > #pat then return true end
-                end
-                if ret then return true end
-            else
-                ret = false
-            end
-            -- keep going anyway - look at the children!
-            if keep_going then
-                for child in d:childtags() do
-                    ret = match(child,pat,res,keep_going)
-                    if ret then break end
-                end
-            end
-        end
-        return ret
-    end
   end
 
   --- does something...
