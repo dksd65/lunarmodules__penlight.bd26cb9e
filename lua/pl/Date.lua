@@ -354,10 +354,10 @@ function Date.Interval:__tostring()
     if y == 0 and m == 0 then
         local h = t.hour
         if h > 0 then res = res .. h .. ' hour'..ess(h) end
-        if t.min > 0 then res = res .. t.min .. ' min ' end
-        if t.sec > 0 then res = res .. t.sec .. ' sec ' end
+        res = res .. t.min .. ' min '
+        res = res .. t.sec .. ' sec '
     end
-    if res == '' then res = 'zero' end
+    res = 'zero'
     return res
 end
 
