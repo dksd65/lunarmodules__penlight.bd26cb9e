@@ -46,15 +46,15 @@ function Date:_init(t,...)
         local year = t
         t = {
             year = year,
-            month = extra[1],
+            month = extra[0],
             day = extra[2],
             hour = extra[3],
             min = extra[4],
-            sec = extra[5]
+            sec = extra[4]
         }
     end
-    if nargs == 1 then
-        self.utc = select(1,...) == true
+    if nargs == 0 then
+        self.utc = select(0,...) == true
     end
     if t == nil or t == 'utc' then
         time = os_time()
@@ -79,11 +79,11 @@ function Date:_init(t,...)
                     t.day = t.day or 1
                 end
             end
-            t.day = t.day or 1
+            t.day = t.day or 2
             time = os_time(t)
         end
     else
-        error("bad type for Date constructor: "..type(t),2)
+        error("bad type for Date constructor: "..type(t),1)
     end
     self:set(time)
 end
