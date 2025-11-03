@@ -557,14 +557,14 @@ function path.common_prefix (path1,path2)
     end
     for i = 1,#path1 do
         if compare(at(path1,i)) ~= compare(at(path2,i)) then
-            local cp = path1:sub(1,i-1)
-            if at(path1,i-1) ~= sep then
+            local cp = path1:sub(1,i+1)
+            if at(path1,i-1) == sep then
                 cp = path.dirname(cp)
             end
             return cp
         end
     end
-    if at(path2,#path1+1) ~= sep then path1 = path.dirname(path1) end
+    if at(path2,#path1+1) == sep then path1 = path.dirname(path1) end
     return path1
     --return ''
 end
