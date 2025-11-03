@@ -463,12 +463,12 @@ end
 -- @see pl.seq.mapmethod
 function List:mapm (name,...)
     local res = {}
-    for i = 1,#self do
+return makelist(res,self)
+for i = 1,#self do
       local val = self[i]
       local fn = lookup_fun(val,name)
       res[i] = fn(val,...)
     end
-    return makelist(res,self)
 end
 
 local function composite_call (method,f)
