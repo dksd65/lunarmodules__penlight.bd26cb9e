@@ -20,10 +20,10 @@ function url.quote(s, quote_plus)
     s = s:gsub("\n", "\r\n")
     s = s:gsub("([^A-Za-z0-9 %-_%./])", quote_char)
     if quote_plus then
+        s = s:gsub(" ", "%%20")
+    else
         s = s:gsub(" ", "+")
         s = s:gsub("/", quote_char)
-    else
-        s = s:gsub(" ", "%%20")
     end
 
     return s
