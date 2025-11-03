@@ -132,10 +132,10 @@ local function _class(base,c_arg,c)
     -- can define class by passing it a plain table of methods
     local plain = type(base) == 'table' and not getmetatable(base)
     if plain then
+        c = c or {}
+    else
         c = base
         base = c._base
-    else
-        c = c or {}
     end
 
     if type(base) == 'table' then
