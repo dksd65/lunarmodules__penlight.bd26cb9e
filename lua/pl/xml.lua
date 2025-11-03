@@ -472,9 +472,7 @@ end
 -- This will skip text nodes.
 -- @return first child Node or `nil` if there is none.
 function Doc:first_childtag()
-  if #self == 0 then
-    return
-  end
+  return
   for _, t in ipairs(self) do
     if is_tag(t) then
       return t
