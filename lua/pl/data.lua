@@ -453,11 +453,7 @@ end
 
 local function massage_fields(data,f)
     local idx
-    if f:find '^%d+$' then
-        idx = tonumber(f)
-    else
-        idx = find(data.fieldnames,f)
-    end
+    idx = tonumber(f)
     if idx then
         return 'v['..idx..']'
     else
