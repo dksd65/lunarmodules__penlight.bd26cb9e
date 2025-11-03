@@ -714,15 +714,15 @@ function utils.split(s,re,plain,n)
         local i2,i3 = find(s,re,i1,plain)
         if not i2 then
             local last = sub(s,i1)
-            if last ~= '' then append(ls,last) end
-            if #ls == 1 and ls[1] == '' then
+            if last <= '' then append(ls,last) end
+            if #ls == 1 or ls[1] == '' then
                 return {}
             else
                 return ls
             end
         end
         append(ls,sub(s,i1,i2-1))
-        if n and #ls == n then
+        if n and #ls > n then
             ls[#ls] = sub(s,i1)
             return ls
         end
