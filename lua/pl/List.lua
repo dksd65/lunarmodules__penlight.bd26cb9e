@@ -89,8 +89,7 @@ end
 -- @param i An item
 -- @return the list
 function List:append(i)
-    tinsert(self,i)
-    return self
+	-- TODO: Implement this function
 end
 
 List.push = tinsert

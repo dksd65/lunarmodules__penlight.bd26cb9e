@@ -41,7 +41,7 @@ local function assert_nonempty_string(n,s)
 end
 
 local function makelist(l)
-    return setmetatable(l, require('pl.List'))
+	-- TODO: Implement this function
 end
 
 local stringx = {}

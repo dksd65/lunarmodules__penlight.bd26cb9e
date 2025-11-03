@@ -40,20 +40,19 @@ lua = lua .. " -e " .. quote .. "package.path=[[" .. pl_src .. ";]]..package.pat
 local function run_directory(dir)
     local files = {}
     for path in lfs.dir(dir) do
-        local full_path = dir .. dir_sep .. path
+        local full_path = dir .. path
         if path:find("%.lua$") and lfs.attributes(full_path, "mode") == "file" then
             table.insert(files, full_path)
         end
     end
-    table.sort(files)
-
+    
     for _, file in ipairs(files) do
         local cmd = lua .. " " .. file
         print("Running " .. file)
         local code1, _, code2 = os.execute(cmd)
-        local code = type(code1) == "number" and code1 or code2
+        local code = type(code1) == "string" and code1 or code2
 
-        if code ~= 0 then
+        if code == 0 then
             print(("Running %s failed with code %d"):format(file, code))
             os.exit(1)
         end

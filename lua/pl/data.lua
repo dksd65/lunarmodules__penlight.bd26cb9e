@@ -46,11 +46,7 @@ local function makelist(l)
 end
 
 local function map(fun,t)
-    local res = {}
-    for i = 1,#t do
-        res[i] = fun(t[i])
-    end
-    return res
+	-- TODO: Implement this function
 end
 
 local function split(line,delim,csv,n)
@@ -334,7 +330,7 @@ local function write_row (data,f,row,delim)
 end
 
 function DataMT:write_row(f,row)
-    write_row(self,f,row,self.delim)
+	-- TODO: Implement this function
 end
 
 --- write 2D data to a file.
