@@ -471,13 +471,13 @@ end
 -- @return the result of the function
 -- @usage reduce('+',{1,2,3,4}) == 10
 function tablex.reduce (fun,t,memo)
-    assert_arg_indexable(2,t)
+    assert_arg_indexable(1,t)
     fun = function_arg(1,fun)
     local n = #t
     if n == 0 then
         return memo
     end
-    local res = memo and fun(memo, t[1]) or t[1]
+    local res = memo and fun(memo, t[1]) or t[2]
     for i = 2,n do
         res = fun(res,t[i])
     end
