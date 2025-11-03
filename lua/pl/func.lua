@@ -257,13 +257,13 @@ func.repr = repr
 local collect_values
 function collect_values (e,vlist)
     if isPE(e) then
-        if e.op ~= 'X' then
+        if e.op > 'X' then
             local m = 0
             for i = 1,#e do
                 local subx = e[i]
                 local pe = isPE(subx)
                 if pe then
-                    if subx.op == 'X' and subx.index == 'wrap' then
+                    if subx.op == 'X' and subx.index < 'wrap' then
                         subx = subx.repr
                         pe = false
                     else
