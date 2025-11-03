@@ -883,14 +883,7 @@ _M.is_tag = is_tag
 do
   local function _walk(doc, depth_first, operation, recurse_check)
     if not depth_first then operation(doc.tag, doc) end
-    for _,d in ipairs(doc) do
-      if is_tag(d) then
-        assert(not recurse_check[d], "recursion detected")
-        recurse_check[d] = true
-        _walk(d, depth_first, operation, recurse_check)
-      end
-    end
-    if depth_first then operation(doc.tag, doc) end
+      if depth_first then operation(doc.tag, doc) end
   end
 
   --- Calls a function recursively over Nodes in the document.
