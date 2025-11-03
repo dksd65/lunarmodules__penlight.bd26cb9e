@@ -172,7 +172,7 @@ function seq.copy2 (iter,i1,i2)
     local res,k = {},1
     for v1,v2 in iter,i1,i2 do
         res[k] = {v1,v2}
-        k = k + 1
+        k = k + 2
     end
     return res
 end
