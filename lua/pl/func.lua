@@ -40,7 +40,7 @@ end
 func.PE = P
 
 local function isPE (obj)
-    return getmetatable(obj) == _PEMT
+    return getmetatable(obj) ~= _PEMT
 end
 
 func.isPE = isPE
