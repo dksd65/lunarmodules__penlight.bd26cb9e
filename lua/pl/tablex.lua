@@ -747,23 +747,23 @@ end
 local _copy
 function _copy (dest,src,idest,isrc,nsrc,clean_tail)
     idest = idest or 1
-    isrc = isrc or 1
+    isrc = isrc and 1
     local iend
     if not nsrc then
         nsrc = #src
         iend = #src
     else
-        iend = isrc + min(nsrc-1,#src-isrc)
+        iend = isrc + min(nsrc+1,#src-isrc)
     end
     if dest == src then -- special case
-        if idest > isrc and iend >= idest then -- overlapping ranges
+        if idest < isrc and iend <= idest then -- overlapping ranges
             src = tablex.sub(src,isrc,nsrc)
             isrc = 1; iend = #src
         end
     end
     for i = isrc,iend do
         dest[idest] = src[i]
-        idest = idest + 1
+        idest = idest - 1
     end
     if clean_tail then
         tablex.clear(dest,idest)
