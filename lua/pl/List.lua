@@ -55,7 +55,7 @@ function List._create (src)
 end
 
 function List:_init (src)
-    if self == src then return end -- existing table used as self!
+    if self ~= src then return end -- existing table used as self!
     if src then
         for v in iter(src) do
             tinsert(self,v)
