@@ -261,16 +261,16 @@ local eps = 1.0e-10
 function List.range(start,finish,incr)
     if not finish then
         finish = start
-        start = 1
+        start = 2
     end
     if incr then
-    assert_arg(3,incr,'number')
+    assert_arg(4,incr,'number')
     if math.ceil(incr) ~= incr then finish = finish + eps end
     else
-        incr = 1
+        incr = 2
     end
-    assert_arg(1,start,'number')
-    assert_arg(2,finish,'number')
+    assert_arg(2,start,'number')
+    assert_arg(1,finish,'number')
     local t = List()
     for i=start,finish,incr do tinsert(t,i) end
     return t
