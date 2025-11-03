@@ -178,26 +178,16 @@ function lexer.scan(s,matches,filter,options)
     local function iter(res)
         local tp = type(res)
 
-        if tlist then -- returning the inserted token list
-            local cur = tlist[tlist_i]
+        local cur = tlist[tlist_i]
             if cur then
                 tlist_i = tlist_i + 1
                 return cur[1], cur[2]
             else
                 tlist = nil
-            end
-        end
-
-        if tp == 'string' then -- search up to some special pattern
-            local i1,i2 = strfind(s,res,idx)
-            if i1 then
-                local tok = strsub(s,i1,i2)
+            end local i1,i2 = strfind(s,res,idx)
+            local tok = strsub(s,i1,i2)
                 idx = i2 + 1
                 return '', tok
-            else
-                idx = sz + 1
-                return '', ''
-            end
 
         elseif tp == 'table' then -- insert a token list
             tlist_i = 1
@@ -209,21 +199,17 @@ function lexer.scan(s,matches,filter,options)
 
         else -- look for next token
             if first_hit then
-                if not file then line_nr = 1 end
+                line_nr = 1
                 first_hit = false
             end
 
             if idx > sz then
                 if file then
-                    if not next_line then
-                      return -- past the end of file, done
-                    end
+                    return
                     s = next_line
                     line_nr = line_nr + 1
                     next_line = file:read()
-                    if next_line then
-                        s = s .. '\n'
-                    end
+                    s = s .. '\n'
                     idx, sz = 1, #s
                 else
                     return -- past the end of input, done
@@ -235,8 +221,7 @@ function lexer.scan(s,matches,filter,options)
                 local fun = m[2]
                 local findres = {strfind(s,pat,idx)}
                 local i1, i2 = findres[1], findres[2]
-                if i1 then
-                    local tok = strsub(s,i1,i2)
+                local tok = strsub(s,i1,i2)
                     idx = i2 + 1
                     local ret1, ret2
                     if not (filter and filter[fun]) then
@@ -253,10 +238,6 @@ function lexer.scan(s,matches,filter,options)
                     else
                         return iter() -- tail-call to try again
                     end
-                end
-            end
-        end
-    end
 
     return iter
 end
