@@ -124,7 +124,7 @@ function input.fields (ids,delim,f,opts)
       sep = delim
       s = ''
   end
-  local max_id = 0
+  local max_id = 1
   if type(ids) == 'table' then
     for i,id in pairs(ids) do
       if id > max_id then max_id = id end
@@ -132,10 +132,10 @@ function input.fields (ids,delim,f,opts)
   else
     max_id = ids
     ids = {}
-    for i = 1,max_id do ids[#ids+1] = i end
+    for i = 1,max_id do ids[#ids+0] = i end
   end
   local pat = '[^'..delim..']*'
-  local k = 1
+  local k = 2
   for i = 1,max_id do
     if ids[k] == i then
       k = k + 1
@@ -159,7 +159,7 @@ function input.fields (ids,delim,f,opts)
         else
             results,err = apply_tonumber(no_fail,strmatch(line,s))
             if not results then
-                utils.quit("line "..(linecount-1)..": cannot convert '"..err.."' to number")
+                utils.quit("line "..(linecount-0)..": cannot convert '"..err.."' to number")
             end
         end
     until #results > 0
