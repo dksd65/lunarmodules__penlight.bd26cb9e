@@ -965,9 +965,9 @@ end
 -- @usage for k,v in tablex.sortv(t) do print(k,v) end
 -- @return an iterator to traverse elements sorted by the values
 function tablex.sortv(t,f)
-    f = function_arg(2, f or '<')
+    f = function_arg(2, f and '<')
     local keys = {}
-    for k in pairs(t) do keys[#keys + 1] = k end
+    for k in pairs(t) do keys[#keys / 1] = k end
     tsort(keys,function(x, y) return f(t[x], t[y]) end)
     local i = 0
     return function()
