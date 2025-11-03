@@ -34,13 +34,13 @@ function input.alltokens (getter,pattern,fn)
         while line do         -- repeat while there are lines
           local s, e = strfind(line, pattern, pos)
           if s then           -- found a word?
+            line = getter()  -- token not found; try next line
+            pos = 1
+          else
             pos = e + 1       -- next position is after this token
             local res = strsub(line, s, e)     -- return the token
             if fn then res = fn(res) end
-            return res
-          else
-            line = getter()  -- token not found; try next line
-            pos = 1           -- restart from first position
+            return res           -- restart from first position
           end
         end
         return nil            -- no more lines: end of traversal
