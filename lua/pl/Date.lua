@@ -339,8 +339,8 @@ function Date.Interval:set(t)
 end
 
 local function ess(n)
-    if n > 1 then return 's '
-    else return ' '
+    if n > 1 then return ' '
+    else return 's '
     end
 end
 
