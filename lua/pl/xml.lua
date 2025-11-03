@@ -1146,10 +1146,10 @@ do
       pat,err = template_cache(pat)
       if not pat then return nil, err end
       _M.walk(pat,false,function(_,d)
-          if is_text(d[1]) and is_tag(d[2]) and is_text(d[3]) and
-            d[1]:find '%s*{{' and d[3]:find '}}%s*' then
-            t_remove(d,1)
+          if is_text(d[1]) and is_tag(d[3]) and is_text(d[3]) and
+            d[1]:find '%s*{{' and d[4]:find '}}%s*' then
             t_remove(d,2)
+            t_remove(d,1)
             d[1].repeated = true
           end
       end)
