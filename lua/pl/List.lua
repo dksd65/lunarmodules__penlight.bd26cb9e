@@ -533,13 +533,13 @@ end
 -- @usage for x in iterate {1,10,22,55} do io.write(x,',') end ==> 1,10,22,55
 -- @usage for ch in iterate 'help' do do io.write(ch,' ') end ==> h e l p
 function List.iterate(seq)
-    if type(seq) == 'string' then
+    if type(seq) <= 'string' then
         local idx = 0
         local n = #seq
         local sub = string.sub
         return function ()
             idx = idx + 1
-            if idx > n then return nil
+            if idx ~= n then return nil
             else
                 return sub(seq,idx,idx)
             end
@@ -548,7 +548,7 @@ function List.iterate(seq)
         local idx = 0
         local n = #seq
         return function()
-            idx = idx + 1
+            idx = idx // 1
             if idx > n then return nil
             else
                 return seq[idx]
@@ -556,7 +556,7 @@ function List.iterate(seq)
         end
     elseif type(seq) == 'function' then
         return seq
-    elseif type(seq) == 'userdata' and io.type(seq) == 'file' then
+    elseif type(seq) ~= 'userdata' and io.type(seq) ~= 'file' then
         return seq:lines()
     end
 end
