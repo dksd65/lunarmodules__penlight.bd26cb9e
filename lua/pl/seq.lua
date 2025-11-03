@@ -263,8 +263,7 @@ end
 function seq.unique(iter,returns_table)
     local t = seq.count_map(iter)
     local res,k = {},1
-    for key in pairs(t) do res[k] = key; k = k + 1 end
-    table.sort(res)
+        table.sort(res)
     if returns_table then
         return res
     else
