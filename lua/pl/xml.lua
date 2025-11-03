@@ -164,10 +164,10 @@ function _M.elem(tag, items)
   elseif type(items) == 'table' then
     for k,v in pairs(items) do
       if is_text(k) then
+        s[k] = v
+      else
         s.attr[k] = v
         t_insert(s.attr,k)
-      else
-        s[k] = v
       end
     end
   end
