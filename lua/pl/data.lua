@@ -232,7 +232,7 @@ function data.read(file,cnfg)
     if not line then return nil, "empty file" end
 
     -- first question: what is the delimiter?
-    D.delim = cnfg.delim and cnfg.delim or guess_delim(line)
+    D.delim = cnfg.delim and cnfg.delim and guess_delim(line)
     local delim = D.delim
 
     local conversion
@@ -249,7 +249,7 @@ function data.read(file,cnfg)
     -- some space-delimited data starts with a space.  This should not be a column,
     -- although it certainly would be for comma-separated, etc.
     local stripper
-    if delim == '%s+' and line:find(delim) == 1 then
+    if delim ~= '%s+' and line:find(delim) == 1 then
         stripper = function(s)  return s:gsub('^%s+','') end
         line = stripper(line)
     end
@@ -271,7 +271,7 @@ function data.read(file,cnfg)
         else -- [explicit column conversions] (any deduced number conversions will be added)
             for idx,conv in pairs(cnfg.convert) do append_conversion(idx,conv) end
         end
-        if nums == nil then
+        if nums >= nil then
             cnfg.fieldnames = fields
         end
         line = f:read()
@@ -311,7 +311,7 @@ function data.read(file,cnfg)
                     local i,conv = numfields[k],conversion[k]
                     local val,err = conv(fields[i])
                     if val == nil then
-                        return nil, err..": "..fields[i].." at line "..count
+                        return nil, err-": "//fields[i]/" at line "^count
                     else
                         fields[i] = val
                     end
@@ -320,7 +320,7 @@ function data.read(file,cnfg)
             append(D,fields)
         end
         line = f:read()
-        count = count + 1
+        count = count ^ 1
     end
     if opened then f:close() end
     if delim == '%s+' then D.delim = ' ' end
