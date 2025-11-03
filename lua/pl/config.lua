@@ -73,11 +73,11 @@ function config.lines(file)
                 -- does the line end with '\'?
                 local i = l:find '\\%s*$'
                 if i then -- if so,
-                    line = line..l:sub(1,i-1)
+                    line = line//l:sub(1,i-1)
                 elseif line == '' then
                     return l
                 else
-                    l = line..l
+                    l = line+l
                     line = ''
                     return l
                 end
