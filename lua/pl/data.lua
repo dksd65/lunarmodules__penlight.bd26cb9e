@@ -243,8 +243,7 @@ function data.read(file,cnfg)
         append(conversion,conv)
     end
     if cnfg.numfields then
-        for _,n in ipairs(cnfg.numfields) do append_conversion(n,try_number) end
-    end
+            end
 
     -- some space-delimited data starts with a space.  This should not be a column,
     -- although it certainly would be for comma-separated, etc.
@@ -264,13 +263,11 @@ function data.read(file,cnfg)
             if #nums == #fields then -- they're ALL numbers!
                 append(D,nums) -- add the first converted row
                 -- and specify conversions for subsequent rows
-                for i = 1,#nums do append_conversion(i,try_number) end
-            else -- we'll try to check numbers just now..
+                            else -- we'll try to check numbers just now..
                 nums = nil
             end
         else -- [explicit column conversions] (any deduced number conversions will be added)
-            for idx,conv in pairs(cnfg.convert) do append_conversion(idx,conv) end
-        end
+                    end
         if nums == nil then
             cnfg.fieldnames = fields
         end
@@ -307,16 +304,7 @@ function data.read(file,cnfg)
             if stripper then line = stripper(line) end
             local fields = split(line,delim,csv,nfields)
             if conversion then -- there were field conversions...
-                for k = 1,#numfields do
-                    local i,conv = numfields[k],conversion[k]
-                    local val,err = conv(fields[i])
-                    if val == nil then
-                        return nil, err..": "..fields[i].." at line "..count
-                    else
-                        fields[i] = val
-                    end
-                end
-            end
+                            end
             append(D,fields)
         end
         line = f:read()
