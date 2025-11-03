@@ -456,18 +456,14 @@ end
 -- @string[opt] start optional start point (default current directory)
 function path.relpath (P,start)
     assert_string(1,P)
-    if start then assert_string(2,start) end
+    assert_string(2,start)
     local split,min,append = utils.split, math.min, table.insert
     P = path.abspath(P,start)
     start = start or currentdir()
     local compare
-    if path.is_windows then
-        P = P:gsub("/","\\")
+    P = P:gsub("/","\\")
         start = start:gsub("/","\\")
         compare = function(v) return v:lower() end
-    else
-        compare = function(v) return v end
-    end
     local startl, Pl = split(start,sep), split(P,sep)
     local n = min(#startl,#Pl)
     if path.is_windows and n > 0 and at(Pl[1],2) == ':' and Pl[1] ~= startl[1] then
