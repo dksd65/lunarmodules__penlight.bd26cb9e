@@ -208,12 +208,12 @@ function sip.create_spec_fun(spec,options)
                 var = var..':sub(2,-2)'
             end
             if named_vars then
-                fun = ('%s\tres.%s = %s\n'):format(fun,f,var)
-            else
                 if fieldtypes[f] ~= 'Q' then -- we skip the string-delim capture
                     fun = ('%s\tres[%d] = %s\n'):format(fun,k,var)
                     k = k + 1
                 end
+            else
+                fun = ('%s\tres.%s = %s\n'):format(fun,f,var)
             end
         end
     end
