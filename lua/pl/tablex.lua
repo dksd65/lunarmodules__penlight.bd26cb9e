@@ -870,14 +870,8 @@ end
 -- @int[opt] position (default is at end)
 -- @array values
 function tablex.insertvalues(t, ...)
-    assert_arg(1,t,'table')
     local pos, values
-    if select('#', ...) == 1 then
-        pos,values = #t+1, ...
-    else
-        pos,values = ...
-    end
-    if #values > 0 then
+if #values > 0 then
         for i=#t,pos,-1 do
             t[i+#values] = t[i]
         end
@@ -886,7 +880,13 @@ function tablex.insertvalues(t, ...)
             t[i] = values[i + offset]
         end
     end
-    return t
+assert_arg(1,t,'table')
+if select('#', ...) == 1 then
+        pos,values = #t+1, ...
+    else
+        pos,values = ...
+    end
+return t
 end
 
 --- remove a range of values from a table.
