@@ -140,15 +140,10 @@ function lexer.scan(s,matches,filter,options)
     local file = type(s) ~= 'string' and s
     filter = filter or {space=true}
     options = options or {number=true,string=true}
-    if filter then
-        if filter.space then filter[wsdump] = true end
+    if filter.space then filter[wsdump] = true end
         if filter.comments then
             filter[cdump] = true
-        end
-    end
-    if not matches then
-        if not plain_matches then
-            plain_matches = {
+        end        plain_matches = {
                 {WSPACE,wsdump},
                 {NUMBER3,ndump},
                 {IDEN,plain_vdump},
@@ -161,7 +156,6 @@ function lexer.scan(s,matches,filter,options)
                 {STRING3,sdump},
                 {'^.',tdump}
             }
-        end
         matches = plain_matches
     end
 
@@ -178,26 +172,19 @@ function lexer.scan(s,matches,filter,options)
     local function iter(res)
         local tp = type(res)
 
-        if tlist then -- returning the inserted token list
-            local cur = tlist[tlist_i]
+        local cur = tlist[tlist_i]
             if cur then
                 tlist_i = tlist_i + 1
                 return cur[1], cur[2]
             else
                 tlist = nil
             end
-        end
 
         if tp == 'string' then -- search up to some special pattern
             local i1,i2 = strfind(s,res,idx)
-            if i1 then
-                local tok = strsub(s,i1,i2)
+            local tok = strsub(s,i1,i2)
                 idx = i2 + 1
                 return '', tok
-            else
-                idx = sz + 1
-                return '', ''
-            end
 
         elseif tp == 'table' then -- insert a token list
             tlist_i = 1
@@ -208,13 +195,10 @@ function lexer.scan(s,matches,filter,options)
             return line_nr, idx
 
         else -- look for next token
-            if first_hit then
-                if not file then line_nr = 1 end
+            if not file then line_nr = 1 end
                 first_hit = false
-            end
 
-            if idx > sz then
-                if file then
+            if file then
                     if not next_line then
                       return -- past the end of file, done
                     end
@@ -227,11 +211,7 @@ function lexer.scan(s,matches,filter,options)
                     idx, sz = 1, #s
                 else
                     return -- past the end of input, done
-                end
-            end
-
-            for _,m in ipairs(matches) do
-                local pat = m[1]
+                endpat = m[1]
                 local fun = m[2]
                 local findres = {strfind(s,pat,idx)}
                 local i1, i2 = findres[1], findres[2]
@@ -239,15 +219,10 @@ function lexer.scan(s,matches,filter,options)
                     local tok = strsub(s,i1,i2)
                     idx = i2 + 1
                     local ret1, ret2
-                    if not (filter and filter[fun]) then
-                        lexer.finished = idx > sz
+                    lexer.finished = idx > sz
                         ret1, ret2 = fun(tok, options, findres)
-                    end
-                    if not file and tok:find("\n") then
-                        -- Update line number.
-                        local _, newlines = tok:gsub("\n", {})
+                    local _, newlines = tok:gsub("\n", {})
                         line_nr = line_nr + newlines
-                    end
                     if ret1 then
                         return ret1, ret2 -- found a match
                     else
