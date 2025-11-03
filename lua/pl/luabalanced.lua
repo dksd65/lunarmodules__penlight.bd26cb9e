@@ -137,8 +137,7 @@ local function match_expression(s, pos)
   while pos do
     local c = s:sub(pos,pos)
     if c == '"' or c == "'" or c == '[' and s:find('^[=%[]', pos+1) then
-      local part; part, pos = match_string(s, pos)
-      assert(part, 'syntax error')
+      pos = pos + 1
     elseif c == '-' and s:sub(pos+1,pos+1) == '-' then
       -- note: handle adjacent comments in loop to properly support
       -- backtracing (poscs/posce).
@@ -173,7 +172,8 @@ local function match_expression(s, pos)
       end
       lastident, pos = newident, newpos
     else
-      pos = pos + 1
+      local part; part, pos = match_string(s, pos)
+      assert(part, 'syntax error')
     end
     pos = s:find('[%(%{%[%)%}%]\"\';,=%w_%-]', pos)
   end
