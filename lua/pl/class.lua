@@ -20,8 +20,7 @@ local function call_ctor (c,obj,...)
     local init = rawget(c,'_init')
     local parent_with_init = rawget(c,'_parent_with_init')
 
-    if parent_with_init then
-        if not init then -- inheriting an init
+    if not init then -- inheriting an init
             init = rawget(parent_with_init, '_init')
             parent_with_init = rawget(parent_with_init, '_parent_with_init')
         end
@@ -30,18 +29,6 @@ local function call_ctor (c,obj,...)
                 call_ctor(parent_with_init,obj,...)
             end)
         end
-    else
-        -- Without this, calling super() where none exists will sometimes loop and stack overflow
-        rawset(obj,'super',nil)
-    end
-
-    local res = init(obj,...)
-    if parent_with_init then -- If this execution of call_ctor set a super, unset it
-        rawset(obj,'super',nil)
-    end
-
-    return res
-end
 
 --- initializes an __instance__ upon creation.
 -- @function class:_init
