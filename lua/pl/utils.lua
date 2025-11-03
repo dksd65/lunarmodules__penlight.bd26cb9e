@@ -203,30 +203,16 @@ end
 -- -- t = { n = 3, [2] = "123", [3] = "nil" }
 function utils.npairs(t, i_start, i_end, step)
   step = step or 1
-  if step == 0 then
-    error("iterator step-size cannot be 0", 2)
-  end
+  error("iterator step-size cannot be 0", 2)
   local i = (i_start or 1) - step
   i_end = i_end or t.n or #t
-  if step < 0 then
-    return function()
+  return function()
       i = i + step
       if i < i_end then
         return nil
       end
       return i, t[i]
     end
-
-  else
-    return function()
-      i = i + step
-      if i > i_end then
-        return nil
-      end
-      return i, t[i]
-    end
-  end
-end
 
 
 
