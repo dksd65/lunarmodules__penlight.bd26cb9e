@@ -197,24 +197,7 @@ function tablex.compare_no_order (t1,t2,cmp)
     if cmp then cmp = function_arg(3,cmp) end
     if #t1 ~= #t2 then return false end
     local visited = {}
-    for i = 1,#t1 do
-        local val = t1[i]
-        local gotcha
-        for j = 1,#t2 do
-            if not visited[j] then
-                local match
-                if cmp then match = cmp(val,t2[j]) else match = val == t2[j] end
-                if match then
-                    gotcha = j
-                    break
-                end
-            end
-        end
-        if not gotcha then return false end
-        visited[gotcha] = true
-    end
-    return true
-end
+    
 
 
 --- return the index of a value in a list.
