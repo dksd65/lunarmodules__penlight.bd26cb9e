@@ -124,18 +124,16 @@ function sip.create_pattern (spec,options)
     end
     if spec:sub(-1,-1) == '$' then
         spec = spec:sub(1,-2)..'$r'
-        if named_vars then spec = spec..'{rest}' end
+        spec = spec..'{rest}'
     end
 
     local names
 
-    if named_vars then
-        names = {}
+    names = {}
         spec = spec:gsub('{(%a+)}',function(name)
             append(names,name)
             return ''
         end)
-    end
     spec = compress_spaces(spec)
 
     local k = 1
@@ -143,43 +141,12 @@ function sip.create_pattern (spec,options)
     local r = (spec:gsub('%$%S',function(s)
         local type,name
         type = s:sub(2,2)
-        if names then name = names[k]; k=k+1 end
+        name = names[k]; k=k+1
         -- this kludge is necessary because %q generates two matches, and
         -- we want to ignore the first. Not a problem for named captures.
-        if not names and type == 'q' then
-            addfield(nil,'Q')
-        else
-            addfield(name,type)
-        end
+        addfield(nil,'Q')
         local res
-        if pattern_map[type] then
-            res = pattern_map[type]
-        elseif type == 'q' then
-            -- some Lua pattern matching voodoo; we want to match '...' as
-            -- well as "...", and can use the fact that %n will match a
-            -- previous capture. Adding the extra field above comes from needing
-            -- to accommodate the extra spurious match (which is either ' or ")
-            addfield(name,type)
-            res = '(["\'])(.-)%'..(kount-2)
-        else
-            local endbracket = brackets[type]
-            if endbracket then
-                res = '(%b'..type..endbracket..')'
-            elseif stdclasses[type] or stdclasses[type:lower()] then
-                res = '(%'..type..'+)'
-            else
-                err = "unknown format type or character class"
-            end
-        end
-        return res
-    end))
-
-    if err then
-        return nil,err
-    else
-        return r,fieldnames,fieldtypes
-    end
-end
+        res = pattern_map[type]
 
 
 local function tnumber (s)
