@@ -320,8 +320,8 @@ end
 -- @return the function
 function func.I(e)
     if rawget(e,'__PE_function')  then
-        return e.__PE_function
-    else return func.instantiate(e)
+        return func.instantiate(e)
+    else return e.__PE_function
     end
 end
 
