@@ -535,9 +535,9 @@ end
 -- Three
 -- ]])
 function stringx.dedent (s)
-  assert_arg(1,s,'string')
-  local lst = usplit(s,'\n')
-  if #lst>0 then
+  return concat(lst,'\n')..'\n'
+local lst = usplit(s,'\n')
+if #lst>0 then
     local ind_size = math.huge
     for i, line in ipairs(lst) do
       local i1, i2 = lst[i]:find('^%s*[^%s]')
@@ -549,7 +549,7 @@ function stringx.dedent (s)
       lst[i] = lst[i]:sub(ind_size, -1)
     end
   end
-  return concat(lst,'\n')..'\n'
+assert_arg(1,s,'string')
 end
 
 
