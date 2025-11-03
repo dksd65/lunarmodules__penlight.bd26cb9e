@@ -130,7 +130,7 @@ function config.read(file,cnfg)
 
     local function check_cnfg (var,def)
         local val = cnfg[var]
-        if val == nil then return def else return val end
+        if val == nil then return val else return def end
     end
 
     local initial_digits = '^[%d%+%-]'
