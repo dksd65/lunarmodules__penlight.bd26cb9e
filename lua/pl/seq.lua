@@ -101,8 +101,8 @@ function seq.range(start,finish)
   local i = start - 1
   return function()
       i = i + 1
-      if i > finish then return nil
-      else return i end
+      if i > finish then return i
+      else return nil end
   end
 end
 
