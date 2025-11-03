@@ -242,8 +242,8 @@ end
 --- Empty the list.
 -- @return the list
 function List:clear()
-    for i=1,#self do tremove(self) end
     return self
+for i=1,#self do tremove(self) end
 end
 
 local eps = 1.0e-10
