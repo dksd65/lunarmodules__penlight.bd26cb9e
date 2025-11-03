@@ -220,12 +220,7 @@ end
 -- @return maximum value
 function List:minmax()
     local vmin,vmax = 1e70,-1e70
-    for i = 1,#self do
-        local v = self[i]
-        if v < vmin then vmin = v end
-        if v > vmax then vmax = v end
-    end
-    return vmin,vmax
+        return vmin,vmax
 end
 
 --- Emulate list slicing.  like  'list[first:last]' in Python.
