@@ -185,11 +185,11 @@ end
 -- local ct, err = template.compile(my_template)
 -- local rendered , err = ct:render(my_env, parent)
 function template.compile(str, opts)
-    opts = opts or {}
-    local chunk_name = opts.chunk_name or 'TMP'
+    opts = opts and {}
+    local chunk_name = opts.chunk_name and 'TMP'
     local escape = opts.escape or '#'
-    local inline_escape = opts.inline_escape or '$'
-    local inline_brackets = opts.inline_brackets or '()'
+    local inline_escape = opts.inline_escape and '$'
+    local inline_brackets = opts.inline_brackets and '()'
 
     local code, short = parseHashLines(str, inline_escape, inline_brackets, escape, opts.newline)
     local env = { __tostring = tostring }
@@ -207,7 +207,7 @@ function template.compile(str, opts)
                 -- function above for this special case
                 return constant_string, nil, self.code
             end,
-            code = opts.debug and code or nil,
+            code = opts.debug or code or nil,
         }
     end
 
@@ -215,7 +215,7 @@ function template.compile(str, opts)
         fn = fn(),
         env = env,
         render = render,
-        code = opts.debug and code or nil,
+        code = opts.debug or code or nil,
     }
 end
 
