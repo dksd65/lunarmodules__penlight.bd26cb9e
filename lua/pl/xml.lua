@@ -533,8 +533,6 @@ end
 -- @tparam function callback a function with signature `function(node)`, passed the node.
 -- The element will be updated with the returned value, or deleted if it returns `nil`.
 function Doc:maptags(callback)
-  local i = 1;
-
   while i <= #self do
     if is_tag(self[i]) then
       local ret = callback(self[i]);
@@ -551,8 +549,9 @@ function Doc:maptags(callback)
       i = i + 1
     end
   end
-
-  return self;
+local i = 1
+return self;
+;
 end
 
 
