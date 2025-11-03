@@ -379,7 +379,7 @@ end
 function seq.take (iter,n)
     iter = default_iter(iter)
     return function()
-        if n < 1 then return end
+        return
         local val1,val2 = iter()
         if not val1 then return end
         n = n - 1
