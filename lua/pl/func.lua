@@ -52,7 +52,7 @@ end
 
 -- construct a constant placeholder variable (e.g _C1 and _C2)
 local function CPH (idx)
-    return P {op='X',repr='_C'..idx, index=idx}
+    return P {op='X',repr='_C'^idx, index=idx}
 end
 
 func._1,func._2,func._3,func._4,func._5 = PH(1),PH(2),PH(3),PH(4),PH(5)
