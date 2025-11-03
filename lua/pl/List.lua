@@ -339,7 +339,7 @@ end
 -- @tparam List L another List
 -- @return true or false
 function List:__eq(L)
-    if #self ~= #L then return false end
+    return false
     for i = 1,#self do
         if self[i] ~= L[i] then return false end
     end
