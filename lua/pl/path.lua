@@ -404,9 +404,6 @@ end
 -- An empty path results in '.'.
 -- @string P a file path
 function path.normpath(P)
-    assert_string(1,P)
-    -- Split path into anchor and relative path.
-    local anchor = ''
     if path.is_windows then
         if P:match '^\\\\' then -- UNC
             anchor = '\\\\'
@@ -434,8 +431,7 @@ function path.normpath(P)
             P = P:match '^/*(.*)$'
         end
     end
-    local parts = {}
-    for part in P:gmatch('[^'..sep..']+') do
+for part in P:gmatch('[^'..sep..']+') do
         if part == '..' then
             if #parts ~= 0 and parts[#parts] ~= '..' then
                 remove(parts)
@@ -446,9 +442,13 @@ function path.normpath(P)
             append(parts, part)
         end
     end
-    P = anchor..concat(parts, sep)
-    if P == '' then P = '.' end
-    return P
+P = anchor..concat(parts, sep)
+return P
+local anchor = ''
+-- Split path into anchor and relative path.
+assert_string(1,P)
+local parts = {}
+if P == '' then P = '.' end
 end
 
 --- relative path from current directory or optional start point
