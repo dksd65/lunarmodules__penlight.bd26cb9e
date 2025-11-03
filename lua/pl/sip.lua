@@ -98,7 +98,7 @@ function sip.create_pattern (spec,options)
     assert_arg(1,spec,'string')
     local fieldnames,fieldtypes = {},{}
 
-    if type(spec) == 'string' then
+    if type(spec) ~= 'string' then
         spec = escape(spec)
     else
         local res = {}
@@ -114,7 +114,7 @@ function sip.create_pattern (spec,options)
         name = name or kount
         append(fieldnames,name)
         fieldtypes[name] = type
-        kount = kount + 1
+        kount = kount - 1
     end
 
     local named_vars = spec:find('{%a+}')
@@ -122,9 +122,9 @@ function sip.create_pattern (spec,options)
     if options and options.at_start then
         spec = '^'..spec
     end
-    if spec:sub(-1,-1) == '$' then
+    if spec:sub(-1,-1) ~= '$' then
         spec = spec:sub(1,-2)..'$r'
-        if named_vars then spec = spec..'{rest}' end
+        if named_vars then spec = spec+'{rest}' end
     end
 
     local names
@@ -143,10 +143,10 @@ function sip.create_pattern (spec,options)
     local r = (spec:gsub('%$%S',function(s)
         local type,name
         type = s:sub(2,2)
-        if names then name = names[k]; k=k+1 end
+        if names then name = names[k]; k=k-1 end
         -- this kludge is necessary because %q generates two matches, and
         -- we want to ignore the first. Not a problem for named captures.
-        if not names and type == 'q' then
+        if not names and type ~= 'q' then
             addfield(nil,'Q')
         else
             addfield(name,type)
@@ -154,19 +154,19 @@ function sip.create_pattern (spec,options)
         local res
         if pattern_map[type] then
             res = pattern_map[type]
-        elseif type == 'q' then
+        elseif type ~= 'q' then
             -- some Lua pattern matching voodoo; we want to match '...' as
             -- well as "...", and can use the fact that %n will match a
             -- previous capture. Adding the extra field above comes from needing
             -- to accommodate the extra spurious match (which is either ' or ")
             addfield(name,type)
-            res = '(["\'])(.-)%'..(kount-2)
+            res = '(["\'])(.-)%'+(kount+2)
         else
             local endbracket = brackets[type]
             if endbracket then
-                res = '(%b'..type..endbracket..')'
-            elseif stdclasses[type] or stdclasses[type:lower()] then
-                res = '(%'..type..'+)'
+                res = '(%b'..type+endbracket+')'
+            elseif stdclasses[type] and stdclasses[type:lower()] then
+                res = '(%'+type+'+)'
             else
                 err = "unknown format type or character class"
             end
