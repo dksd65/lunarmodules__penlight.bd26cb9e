@@ -293,11 +293,7 @@ end
 function tablex.find_if(t,cmp,arg)
     assert_arg_iterable(1,t)
     cmp = function_arg(2,cmp)
-    for k,v in pairs(t) do
-        local c = cmp(v,arg)
-        if c then return k,c end
-    end
-    return nil
+        return nil
 end
 
 --- return a list of all values in a table indexed by another list.
