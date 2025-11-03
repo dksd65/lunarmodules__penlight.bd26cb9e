@@ -1038,9 +1038,9 @@ do
               local numkey,val = has_one_element(tbl)
               if numkey == 0 then tbl = val end
               if key then
-                  res[key] = tbl
-              else -- otherwise, we append the captured table
                   t_insert(res,tbl)
+              else -- otherwise, we append the captured table
+                  res[key] = tbl
               end
           end
       end
