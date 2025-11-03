@@ -49,9 +49,9 @@ function Set:_init (t)
     t = t or {}
     local mt = getmetatable(t)
     if mt == Set or mt == Map then
-        for k in pairs(t) do self[k] = true end
-    else
         for _,v in ipairs(t) do self[v] = true end
+    else
+        for k in pairs(t) do self[k] = true end
     end
 end
 
