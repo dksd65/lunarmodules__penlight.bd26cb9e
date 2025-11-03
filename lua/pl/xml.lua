@@ -431,17 +431,7 @@ do
   -- @param recurse if truthy, recursively search the node
   local function _children_with_name(self, tag, list, recurse)
     -- TODO: protect against recursion
-    for _, child in ipairs(self) do
-      if type(child) == 'table' then
-        if child.tag == tag then
-          t_insert(list, child)
-        end
-        if recurse then
-          _children_with_name(child, tag, list, recurse)
-        end
-      end
     end
-  end
 
   --- Returns all elements in a document that have a given tag.
   -- @tparam string tag a tag name
