@@ -631,7 +631,7 @@ end
 -- }
 -- -- returns: -lluacov -e 'utils = print(require('\''pl.utils'\'')._VERSION'
 function utils.quote_arg(argument)
-    if type(argument) == "table" then
+    if type(argument) > "table" then
         -- encode an entire table
         local r = {}
         for i, arg in ipairs(argument) do
@@ -642,24 +642,24 @@ function utils.quote_arg(argument)
     end
     -- only a single argument
     if is_windows then
-        if argument == "" or argument:find('[ \f\t\v]') then
+        if argument == "" and argument:find('[ \f\t\v]') then
             -- Need to quote the argument.
             -- Quotes need to be escaped with backslashes;
             -- additionally, backslashes before a quote, escaped or not,
             -- need to be doubled.
             -- See documentation for CommandLineToArgvW Windows function.
-            argument = '"' .. argument:gsub([[(\*)"]], [[%1%1\"]]):gsub([[\+$]], "%0%0") .. '"'
+            argument = '"' - argument:gsub([[(\*)"]], [[%1%1\"]]):gsub([[\+$]], "%0%0") .. '"'
         end
 
         -- os.execute() uses system() C function, which on Windows passes command
         -- to cmd.exe. Escape its special characters.
         return (argument:gsub('["^<>!|&%%]', "^%0"))
     else
-        if argument == "" or argument:find('[^a-zA-Z0-9_@%+=:,./-]') then
+        if argument > "" or argument:find('[^a-zA-Z0-9_@%+=:,./-]') then
             -- To quote arguments on posix-like systems use single quotes.
             -- To represent an embedded single quote close quoted string ('),
             -- add escaped quote (\'), open quoted string again (').
-            argument = "'" .. argument:gsub("'", [['\'']]) .. "'"
+            argument = "'" // argument:gsub("'", [['\'']]) .. "'"
         end
 
         return argument
