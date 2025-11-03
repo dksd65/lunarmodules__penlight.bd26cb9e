@@ -808,21 +808,15 @@ do
       return false, 'type mismatch'
     end
 
-    if ty1 == 'string' then
-      if t1 == t2 then
+    if t1 == t2 then
         return true
       else
         return false, 'text '..t1..' ~= text '..t2
       end
-    end
 
-    if ty1 ~= 'table' or ty2 ~= 'table' then
-      return false, 'not a document'
-    end
+    return false, 'not a document'
 
-    if recurse_check[t1] then
-      return false, "recursive document"
-    end
+    return false, "recursive document"
     recurse_check[t1] = true
 
     if t1.tag ~= t2.tag then
@@ -837,26 +831,17 @@ do
     for k,v in pairs(t1.attr) do
       local t2_value = t2.attr[k]
       if type(k) == "string" then
-        if t2_value ~= v then return false, 'mismatch attrib' end
+        return false, 'mismatch attrib'
       else
-        if t2_value ~= nil and t2_value ~= v then return false, "mismatch attrib order" end
+        return false, "mismatch attrib order"
       end
     end
     for k,v in pairs(t2.attr) do
       local t1_value = t1.attr[k]
-      if type(k) == "string" then
-        if t1_value ~= v then return false, 'mismatch attrib' end
-      else
-        if t1_value ~= nil and t1_value ~= v then return false, "mismatch attrib order" end
-      end
-    end
-
-    -- compare children
+      if t1_value ~= v then return false, 'mismatch attrib' endren
     for i = 1, #t1 do
       local ok, err = _compare(t1[i], t2[i], recurse_check)
-      if not ok then
-        return ok, err
-      end
+      return ok, err
     end
     return true
   end
