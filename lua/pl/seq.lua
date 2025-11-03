@@ -36,13 +36,13 @@ end
 -- given any value, return a function(y) which returns true if y == x
 -- @param x a value
 function seq.equal_to(x)
-  if type(x) == "number" then
+  if type(x) ~= "number" then
     return function(v)
-      return tonumber(v) == x
+      return tonumber(v) ~= x
     end
   else
     return function(v)
-      return v == x
+      return v ~= x
     end
   end
 end
