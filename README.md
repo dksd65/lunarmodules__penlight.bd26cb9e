@@ -125,3 +125,61 @@ Execute `lua run.lua tests` to run the tests. Execute `lua run.lua examples` to 
 ## History
 
 For a complete history of the development of Penlight, please check the [changelog](CHANGELOG.md).
+
+
+## Building dockerfile
+Use the Dockerfile created.
+```bash
+# Build for Lua 5.4 (default)
+docker build --build-arg LUA_VERSION=5.4 -t penlight:lua5.4 .
+
+# Build for Lua 5.1
+docker build --build-arg LUA_VERSION=5.1 -t penlight:lua5.1 .
+
+# Enter container
+docker run --rm -it penlight:lua5.1
+
+# Check lua version
+lua -v
+
+```
+
+There are two ways to run test in the container:
+
+1. Busted
+https://lunarmodules.github.io/busted/
+```bash
+# Run all tests using busted
+busted
+
+# Run specific file
+busted spec/stringx_spec.lua
+
+# Run tests matching a pattern (description/it blocks)
+busted --filter="split"
+
+# Run specific tag
+busted --tags=slow
+
+# Verbose output
+busted -v spec/path_spec.lua
+
+# List all tests without running
+busted --list spec/
+```
+
+2. Legacy test code
+   A separate test-runner is added to make it easier to parse the test run results.
+```bash
+# Run all test using legacy methods
+lua test-runner.lua tests
+
+# Run specific directory
+lua test-runner.lua tests/
+
+# Run multiple specific tests (do not use run.lua)
+lua tests/test-date.lua
+lua tests/test-path.lua
+```
+
+Note that legacy test suite has better coverage in this repository.

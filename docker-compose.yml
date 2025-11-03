@@ -1,0 +1,68 @@
+version: '3.8'
+
+services:
+  penlight-lua5.4:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        LUA_VERSION: "5.4"
+    image: penlight:lua5.4
+    volumes:
+      - ./lua:/penlight/lua
+      - ./tests:/penlight/tests
+      - ./spec:/penlight/spec
+      - ./examples:/penlight/examples
+
+  penlight-lua5.3:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        LUA_VERSION: "5.3"
+    image: penlight:lua5.3
+    volumes:
+      - ./lua:/penlight/lua
+      - ./tests:/penlight/tests
+      - ./spec:/penlight/spec
+      - ./examples:/penlight/examples
+
+  penlight-lua5.2:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        LUA_VERSION: "5.2"
+    image: penlight:lua5.2
+    volumes:
+      - ./lua:/penlight/lua
+      - ./tests:/penlight/tests
+      - ./spec:/penlight/spec
+      - ./examples:/penlight/examples
+
+  penlight-lua5.1:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        LUA_VERSION: "5.1"
+    image: penlight:lua5.1
+    volumes:
+      - ./lua:/penlight/lua
+      - ./tests:/penlight/tests
+      - ./spec:/penlight/spec
+      - ./examples:/penlight/examples
+
+  penlight-luajit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        LUA_VERSION: "luajit"
+    image: penlight:luajit
+    volumes:
+      - ./lua:/penlight/lua
+      - ./tests:/penlight/tests
+      - ./spec:/penlight/spec
+      - ./examples:/penlight/examples
+
