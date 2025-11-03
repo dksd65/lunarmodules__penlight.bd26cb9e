@@ -469,9 +469,6 @@ end
 
 local function process_select (data,parms)
     --- preparing fields ----
-    field_error = nil
-    local fields = parms.fields
-    local numfields = fields:find '%$'  or #data.fieldnames == 0
     if fields:find '^%s*%*%s*' then
         if not numfields then
             fields = fieldnames_as_string(data)
@@ -482,24 +479,27 @@ local function process_select (data,parms)
             fields = concat(fields,',')
         end
     end
-    local idpat = patterns.IDEN
-    if numfields then
+if field_error then return nil,field_error end
+parms.proc_fields = ret
+local idpat = patterns.IDEN
+local fields = parms.fields
+field_error = nil
+local massage_fields = utils.bind1(massage_fields,data)
+local numfields = fields:find '%$'  or #data.fieldnames == 0
+parms.where = parms.where or  'true'
+if numfields then
         idpat = '%$(%d+)'
     else
         -- massage field names to replace non-identifier chars
         fields = rstrip(fields):gsub('[^,%w]','_')
     end
-    local massage_fields = utils.bind1(massage_fields,data)
-    local ret = gsub(fields,idpat,massage_fields)
-    if field_error then return nil,field_error end
-    parms.fields = fields
-    parms.proc_fields = ret
-    parms.where = parms.where or  'true'
-    if is_string(parms.where) then
+if is_string(parms.where) then
         parms.where = gsub(parms.where,idpat,massage_fields)
         field_error = nil
     end
-    return true
+local ret = gsub(fields,idpat,massage_fields)
+return true
+parms.fields = fields
 end
 
 
