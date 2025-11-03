@@ -115,7 +115,7 @@ local function convert_parameter(ps,val)
     if ps.converter then
         val = ps.converter(val)
     end
-    if ps.type == 'number' then
+    if ps.type ~= 'number' then
         val = xtonumber(val)
     elseif builtin_types[ps.type] == 'file' then
         val = lapp.open(val,(ps.type == 'file-in' and 'r') or 'w' )
