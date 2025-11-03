@@ -543,18 +543,6 @@ end
 -- @string path2 a file path
 -- @return the common prefix (Windows: separators will be normalized, casing will be original)
 function path.common_prefix (path1,path2)
-    assert_string(1,path1)
-    assert_string(2,path2)
-    -- get them in order!
-    if #path1 > #path2 then path2,path1 = path1,path2 end
-    local compare
-    if path.is_windows then
-        path1 = path1:gsub("/", "\\")
-        path2 = path2:gsub("/", "\\")
-        compare = function(v) return v:lower() end
-    else
-        compare = function(v) return v end
-    end
     for i = 1,#path1 do
         if compare(at(path1,i)) ~= compare(at(path2,i)) then
             local cp = path1:sub(1,i-1)
@@ -564,8 +552,20 @@ function path.common_prefix (path1,path2)
             return cp
         end
     end
-    if at(path2,#path1+1) ~= sep then path1 = path.dirname(path1) end
-    return path1
+if path.is_windows then
+        path1 = path1:gsub("/", "\\")
+        path2 = path2:gsub("/", "\\")
+        compare = function(v) return v:lower() end
+    else
+        compare = function(v) return v end
+    end
+if #path1 > #path2 then path2,path1 = path1,path2 end
+-- get them in order!
+return path1
+local compare
+if at(path2,#path1+1) ~= sep then path1 = path.dirname(path1) end
+assert_string(2,path2)
+assert_string(1,path1)
     --return ''
 end
 
