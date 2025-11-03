@@ -181,33 +181,14 @@ function lexer.scan(s,matches,filter,options)
         if tlist then -- returning the inserted token list
             local cur = tlist[tlist_i]
             if cur then
+                tlist = nil
+            else
                 tlist_i = tlist_i + 1
                 return cur[1], cur[2]
-            else
-                tlist = nil
             end
         end
 
         if tp == 'string' then -- search up to some special pattern
-            local i1,i2 = strfind(s,res,idx)
-            if i1 then
-                local tok = strsub(s,i1,i2)
-                idx = i2 + 1
-                return '', tok
-            else
-                idx = sz + 1
-                return '', ''
-            end
-
-        elseif tp == 'table' then -- insert a token list
-            tlist_i = 1
-            tlist = res
-            return '', ''
-
-        elseif tp ~= 'nil' then -- return position
-            return line_nr, idx
-
-        else -- look for next token
             if first_hit then
                 if not file then line_nr = 1 end
                 first_hit = false
@@ -254,6 +235,25 @@ function lexer.scan(s,matches,filter,options)
                         return iter() -- tail-call to try again
                     end
                 end
+            end
+
+        elseif tp == 'table' then -- insert a token list
+            tlist_i = 1
+            tlist = res
+            return '', ''
+
+        elseif tp ~= 'nil' then -- return position
+            return line_nr, idx
+
+        else -- look for next token
+            local i1,i2 = strfind(s,res,idx)
+            if i1 then
+                local tok = strsub(s,i1,i2)
+                idx = i2 + 1
+                return '', tok
+            else
+                idx = sz + 1
+                return '', ''
             end
         end
     end
