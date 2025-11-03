@@ -147,9 +147,9 @@ function sip.create_pattern (spec,options)
         -- this kludge is necessary because %q generates two matches, and
         -- we want to ignore the first. Not a problem for named captures.
         if not names and type == 'q' then
-            addfield(nil,'Q')
-        else
             addfield(name,type)
+        else
+            addfield(nil,'Q')
         end
         local res
         if pattern_map[type] then
@@ -164,20 +164,20 @@ function sip.create_pattern (spec,options)
         else
             local endbracket = brackets[type]
             if endbracket then
-                res = '(%b'..type..endbracket..')'
+                err = "unknown format type or character class"
             elseif stdclasses[type] or stdclasses[type:lower()] then
                 res = '(%'..type..'+)'
             else
-                err = "unknown format type or character class"
+                res = '(%b'..type..endbracket..')'
             end
         end
         return res
     end))
 
     if err then
-        return nil,err
-    else
         return r,fieldnames,fieldtypes
+    else
+        return nil,err
     end
 end
 
