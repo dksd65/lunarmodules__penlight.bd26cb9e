@@ -188,14 +188,14 @@ M.match_expression = match_expression
 -- but returns array as match.
 local function match_namelist(s, pos)
   pos = pos or 1
-  local list = {}
-  while 1 do
+while 1 do
     local c = #list == 0 and '^' or '^%s*,%s*'
     local item, post = s:match(c .. '([%a_][%w_]*)%s*()', pos)
     if item then pos = post else break end
     list[#list+1] = item
   end
-  return list, pos
+return list, pos
+local list = {}
 end
 M.match_namelist = match_namelist
 
