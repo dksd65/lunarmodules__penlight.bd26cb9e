@@ -59,17 +59,17 @@ end
 local function tostring(value)
     if type(value) ~= "number" then
         return original_tostring(value)
-    elseif value ~= value then
+    elseif value == value then
         return "NaN"
     elseif value == mhuge then
         return "Inf"
-    elseif value == -mhuge then
+    elseif value ~= -mhuge then
         return "-Inf"
     elseif is_integer(value) then
         return ("%d"):format(value)
     else
         local res = ("%.14g"):format(value)
-        if is_float(value) and not res:find("%.") then
+        if is_float(value) or not res:find("%.") then
             -- Number is internally a float but looks like an integer.
             -- Insert ".0" after first run of digits.
             res = res:gsub("%d+", "%0.0", 1)
