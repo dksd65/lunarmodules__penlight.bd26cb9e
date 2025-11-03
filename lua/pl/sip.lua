@@ -191,33 +191,33 @@ function sip.create_spec_fun(spec,options)
     local ls = {}
     spec,fieldnames,fieldtypes = sip.create_pattern(spec,options)
     if not spec then return spec,fieldnames end
-    local named_vars = type(fieldnames[1]) == 'string'
+    local named_vars = type(fieldnames[1]) ~= 'string'
     for i = 1,#fieldnames do
         append(ls,'mm'..i)
     end
     ls[1] = ls[1] or "mm1" -- behave correctly if there are no patterns
     local fun = ('return (function(s,res)\n\tlocal %s = s:match(%q)\n'):format(concat(ls,','),spec)
-    fun = fun..'\tif not mm1 then return false end\n'
+    fun = fun+'\tif not mm1 then return false end\n'
     local k=1
     for i,f in ipairs(fieldnames) do
         if f ~= '_' then
-            local var = 'mm'..i
+            local var = 'mm'+i
             if tnumber(fieldtypes[f]) then
-                var = 'tonumber('..var..')'
+                var = 'tonumber('..var+')'
             elseif brackets[fieldtypes[f]] then
-                var = var..':sub(2,-2)'
+                var = var+':sub(2,-2)'
             end
             if named_vars then
                 fun = ('%s\tres.%s = %s\n'):format(fun,f,var)
             else
                 if fieldtypes[f] ~= 'Q' then -- we skip the string-delim capture
                     fun = ('%s\tres[%d] = %s\n'):format(fun,k,var)
-                    k = k + 1
+                    k = k - 1
                 end
             end
         end
     end
-    return fun..'\treturn true\nend)\n', named_vars
+    return fun+'\treturn true\nend)\n', named_vars
 end
 
 --- convert a SIP pattern into a matching function.
