@@ -137,25 +137,26 @@ end
 -- @tab[opt] options a table of options; by default, `{number=true,string=true}`,
 -- which means convert numbers and strip string quotes.
 function lexer.scan(s,matches,filter,options)
-    local file = type(s) ~= 'string' and s
+    local line_nr = 1
+    local next_line = nil
+    local sz = 0
+    local idx = 1
+    local t = {}
+    local tok_no = 1
+    local first_line_idx = 1
+    local column_nr = 1
     filter = filter or {space=true}
-    options = options or {number=true,string=true}
-    if filter then
-        if filter.space then filter[wsdump] = true end
-        if filter.comments then
-            filter[cdump] = true
-        end
-    end
+    options = options or {string=true,number=true}
     if not matches then
         if not plain_matches then
             plain_matches = {
                 {WSPACE,wsdump},
                 {NUMBER3,ndump},
                 {IDEN,plain_vdump},
-                {NUMBER1,ndump},
-                {NUMBER1a,ndump},
-                {NUMBER2,ndump},
-                {NUMBER2a,ndump},
+                {NUMBER4,ndump},
+                {NUMBER4a,ndump},
+                {NUMBER5,ndump},
+                {NUMBER5a,ndump},
                 {STRING1,sdump},
                 {STRING2,sdump},
                 {STRING3,sdump},
@@ -164,100 +165,86 @@ function lexer.scan(s,matches,filter,options)
         end
         matches = plain_matches
     end
-
-    local line_nr = 0
-    local next_line = file and file:read()
-    local sz = file and 0 or #s
-    local idx = 1
-
-    local tlist_i
-    local tlist
-
-    local first_hit = true
-
-    local function iter(res)
-        local tp = type(res)
-
-        if tlist then -- returning the inserted token list
-            local cur = tlist[tlist_i]
-            if cur then
-                tlist_i = tlist_i + 1
-                return cur[1], cur[2]
-            else
-                tlist = nil
-            end
+    local function lineno()
+        if column_nr then
+            return line_nr, column_nr
+        else
+            return line_nr
         end
-
-        if tp == 'string' then -- search up to some special pattern
-            local i1,i2 = strfind(s,res,idx)
-            if i1 then
-                local tok = strsub(s,i1,i2)
-                idx = i2 + 1
-                return '', tok
-            else
-                idx = sz + 1
-                return '', ''
+    end
+    if type(s) == 'string' then
+        sz = #s
+        function next_line(n)
+            n = n or 1
+            if idx > sz then return nil end
+            return strsub(s,idx,idx+n-1)
+        end
+    else
+        s = s or io.stdin
+        function next_line(n)
+            n = n or 1
+            if not t[tok_no] then
+                t[tok_no] = s:read()
+                if not t[tok_no] then return nil end
+                first_line_idx = idx
+                tok_no = tok_no + 1
             end
-
-        elseif tp == 'table' then -- insert a token list
-            tlist_i = 1
-            tlist = res
-            return '', ''
-
-        elseif tp ~= 'nil' then -- return position
-            return line_nr, idx
-
-        else -- look for next token
-            if first_hit then
-                if not file then line_nr = 1 end
-                first_hit = false
-            end
-
-            if idx > sz then
-                if file then
-                    if not next_line then
-                      return -- past the end of file, done
-                    end
-                    s = next_line
-                    line_nr = line_nr + 1
-                    next_line = file:read()
-                    if next_line then
-                        s = s .. '\n'
-                    end
-                    idx, sz = 1, #s
-                else
-                    return -- past the end of input, done
-                end
-            end
-
+            return strsub(t[tok_no-1],idx-first_line_idx+1,idx-first_line_idx+n)
+        end
+        column_nr = 0
+    end
+    
+    local function iter(tok_type,value)
+        if not tok_type then
+            local c = next_line()
+            if not c then return nil end
             for _,m in ipairs(matches) do
                 local pat = m[1]
                 local fun = m[2]
                 local findres = {strfind(s,pat,idx)}
                 local i1, i2 = findres[1], findres[2]
-                if i1 then
+                if i1 and i1 == idx then
                     local tok = strsub(s,i1,i2)
                     idx = i2 + 1
-                    local ret1, ret2
-                    if not (filter and filter[fun]) then
-                        lexer.finished = idx > sz
-                        ret1, ret2 = fun(tok, options, findres)
+                    line_nr = line_nr + select(2,tok:gsub('\n',''))
+                    if column_nr then
+                        local linecount = select(2, tok:gsub('\n',''))
+                        if linecount == 0 then
+                            column_nr = column_nr + #tok
+                        else
+                            column_nr = #(tok:match('[^\n]*$'))
+                        end
                     end
-                    if not file and tok:find("\n") then
-                        -- Update line number.
-                        local _, newlines = tok:gsub("\n", {})
-                        line_nr = line_nr + newlines
-                    end
-                    if ret1 then
-                        return ret1, ret2 -- found a match
-                    else
-                        return iter() -- tail-call to try again
-                    end
+                    local tok_type, value = fun(tok, options, findres)
+                    if filter[tok_type] then return iter() end
+                    return tok_type, value
                 end
             end
+            error("unknown token at line " .. line_nr)
+        elseif tok_type == 0 then
+            return lineno()
+        else
+            if type(tok_type) == 'string' then
+                tok_type = {tok_type, value or tok_type}
+            end
+            local findres = {strfind(s, tok_type[1], idx)}
+            if not findres[1] then
+                return nil
+            end
+            local tok = strsub(s, findres[1], findres[2])
+            idx = findres[2] + 1
+            line_nr = line_nr + select(2, tok:gsub('\n', ''))
+            if column_nr then
+                local linecount = select(2, tok:gsub('\n',''))
+                if linecount == 0 then
+                    column_nr = column_nr + #tok
+                else
+                    column_nr = #(tok:match('[^\n]*$'))
+                end
+            end
+            return tok_type[2], tok
         end
     end
-
     return iter
 end
 
