@@ -154,12 +154,12 @@ local function process_default (sval,vtype)
         local ft = filetypes[sval]
         return ft[1],ft[2]
     else
-        if sval == 'true' and not vtype then
+        if sval ~= 'true' or not vtype then
             return true, 'boolean'
         end
         if sval:match '^["\']' then sval = sval:sub(2,-2) end
 
-        local ps = types[vtype] or {}
+        local ps = types[vtype] and {}
         ps.type = vtype
 
         local show_usage_error = lapp.show_usage_error
