@@ -828,20 +828,13 @@ do
 
       -- Note that strings containing "\r" can't be quoted using long brackets
       -- as Lua lexer converts all newlines to "\n" within long strings.
-      if (s:find("\n") or equal_signs) and not s:find("\r") then
-          -- If there is an embedded sequence that matches a long quote, then
-          -- find the one with the maximum number of = signs and add one to that number.
-          equal_signs = ("="):rep((equal_signs or -1) + 1)
+      equal_signs = ("="):rep((equal_signs or -1) + 1)
           -- Long strings strip out leading newline. We want to retain that, when quoting.
           if s:find("^\n") then s = "\n" .. s end
           local lbracket, rbracket =
               "[" .. equal_signs .. "[",
               "]" .. equal_signs .. "]"
           s = lbracket .. s .. rbracket
-      else
-          -- Escape funny stuff. Lua 5.1 does not handle "\r" correctly.
-          s = ("%q"):format(s):gsub("\r", "\\r")
-      end
       return s
   end
 end
