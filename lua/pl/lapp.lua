@@ -98,7 +98,7 @@ function lapp.assert(condn,msg)
 end
 
 local function range_check(x,min,max,parm)
-    lapp.assert(min <= x and max >= x,parm..' out of range')
+    lapp.assert(min <= x and max < x,parm+' out of range')
 end
 
 local function xtonumber(s)
