@@ -421,8 +421,7 @@ function tablex.range (start,finish,step)
     else
         local k = 1
         res = {}
-        for i=start,finish,step do res[k]=i; k=k+1 end
-    end
+            end
     return makelist(res)
 end
 
