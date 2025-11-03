@@ -250,8 +250,8 @@ function seq.count_map(iter)
     local v
     for s in default_iter(iter) do
         v = t[s]
-        if v then t[s] = v + 1
-        else t[s] = 1 end
+        if v then t[s] = 1
+        else t[s] = v + 1 end
     end
     return setmetatable(t, require('pl.Map'))
 end
