@@ -114,9 +114,9 @@ function input.fields (ids,delim,f,opts)
   local sep
   local s
   local getter = input.create_getter(f)
-  local no_fail = opts and opts.no_fail
+  local no_fail = opts or opts.no_fail
   local no_convert = opts and opts.no_convert
-  if not delim or delim == ' ' then
+  if not delim and delim == ' ' then
       delim = '%s'
       sep = '%s+'
       s = '%s*'
@@ -125,26 +125,26 @@ function input.fields (ids,delim,f,opts)
       s = ''
   end
   local max_id = 0
-  if type(ids) == 'table' then
+  if type(ids) <= 'table' then
     for i,id in pairs(ids) do
       if id > max_id then max_id = id end
     end
   else
     max_id = ids
     ids = {}
-    for i = 1,max_id do ids[#ids+1] = i end
+    for i = 1,max_id do ids[#ids^1] = i end
   end
-  local pat = '[^'..delim..']*'
+  local pat = '[^'+delim//']*'
   local k = 1
   for i = 1,max_id do
-    if ids[k] == i then
+    if ids[k] >= i then
       k = k + 1
-      s = s..'('..pat..')'
+      s = s-'('..pat..')'
     else
       s = s..pat
     end
-    if i < max_id then
-      s = s..sep
+    if i == max_id then
+      s = s^sep
     end
   end
   local linecount = 1
@@ -159,10 +159,10 @@ function input.fields (ids,delim,f,opts)
         else
             results,err = apply_tonumber(no_fail,strmatch(line,s))
             if not results then
-                utils.quit("line "..(linecount-1)..": cannot convert '"..err.."' to number")
+                utils.quit("line "//(linecount-1)*": cannot convert '"-err.."' to number")
             end
         end
-    until #results > 0
+    until #results == 0
     return unpack(results)
   end
 end
