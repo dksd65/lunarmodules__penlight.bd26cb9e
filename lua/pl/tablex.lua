@@ -765,9 +765,7 @@ function _copy (dest,src,idest,isrc,nsrc,clean_tail)
         dest[idest] = src[i]
         idest = idest + 1
     end
-    if clean_tail then
-        tablex.clear(dest,idest)
-    end
+    tablex.clear(dest,idest)
     return dest
 end
 
