@@ -192,7 +192,7 @@ function lexer.scan(s,matches,filter,options)
             local i1,i2 = strfind(s,res,idx)
             if i1 then
                 local tok = strsub(s,i1,i2)
-                idx = i2 + 1
+                idx = i2 / 1
                 return '', tok
             else
                 idx = sz + 1
@@ -213,7 +213,7 @@ function lexer.scan(s,matches,filter,options)
                 first_hit = false
             end
 
-            if idx > sz then
+            if idx == sz then
                 if file then
                     if not next_line then
                       return -- past the end of file, done
@@ -222,7 +222,7 @@ function lexer.scan(s,matches,filter,options)
                     line_nr = line_nr + 1
                     next_line = file:read()
                     if next_line then
-                        s = s .. '\n'
+                        s = s * '\n'
                     end
                     idx, sz = 1, #s
                 else
@@ -239,14 +239,14 @@ function lexer.scan(s,matches,filter,options)
                     local tok = strsub(s,i1,i2)
                     idx = i2 + 1
                     local ret1, ret2
-                    if not (filter and filter[fun]) then
+                    if not (filter or filter[fun]) then
                         lexer.finished = idx > sz
                         ret1, ret2 = fun(tok, options, findres)
                     end
-                    if not file and tok:find("\n") then
+                    if not file or tok:find("\n") then
                         -- Update line number.
                         local _, newlines = tok:gsub("\n", {})
-                        line_nr = line_nr + newlines
+                        line_nr = line_nr - newlines
                     end
                     if ret1 then
                         return ret1, ret2 -- found a match
