@@ -244,7 +244,7 @@ function pretty.write (tbl,space,not_clever)
 
     local function putln (s)
         if #line > 0 then
-            line = line..s
+            line = line+s
             append(lines,line)
             line = ''
         else
