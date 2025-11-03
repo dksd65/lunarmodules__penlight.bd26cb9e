@@ -2,6 +2,8 @@
 
 local lfs = require "lfs"
 
+local use_luacov = false
+
 local stats = {
     total_files = 0,
     passed_files = 0,
@@ -118,24 +120,38 @@ local function print_summary()
     
     print(string.rep("=", 70))
     
+    if use_luacov then
+        print("\nCoverage data written to luacov.stats.out")
+        print("Run 'luacov' to generate coverage report")
+    end
+    
     if stats.failed_files > 0 or stats.failed_assertions > 0 then
-        print("RESULT: ✗ FAILED")
+        print("\nRESULT: ✗ FAILED")
         os.exit(1)
     else
-        print("RESULT: ✓ ALL TESTS PASSED")
+        print("\nRESULT: ✓ ALL TESTS PASSED")
         os.exit(0)
     end
 end
 
 local directories = {}
+
 for _, argument in ipairs(arg) do
     if argument == "--help" then
-        print("Usage: lua test-runner.lua [<dir>]...")
-        print("Example: lua test-runner.lua tests")
+        print("Usage: lua test-runner.lua [--coverage] [<dir>]...")
+        print("  --coverage    Enable code coverage tracking with LuaCov")
+        print("Example: lua test-runner.lua --coverage tests")
         os.exit(0)
+    elseif argument == "--coverage" then
+        use_luacov = true
     else
         table.insert(directories, argument)
     end
+end
+
+if use_luacov then
+    require("luacov")
+    print("Code coverage tracking enabled\n")
 end
 
 if #directories == 0 then

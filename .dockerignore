@@ -11,7 +11,6 @@ README.md
 config.ld
 ldoc.ltp
 appveyor.yml
-.luacov
 luacov.*.out
 *.rock
 

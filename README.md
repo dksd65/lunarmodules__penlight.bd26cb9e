@@ -182,4 +182,11 @@ lua tests/test-date.lua
 lua tests/test-path.lua
 ```
 
+See test coverage:
+```bash
+lua run.lua --luacov tests
+luacov
+cat luacov.report.out
+```
+
 Note that legacy test suite has better coverage in this repository.

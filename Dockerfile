@@ -57,6 +57,9 @@ COPY examples/ ./examples/
 COPY docs/ ./docs/
 COPY run.lua ./
 COPY test-runner.lua ./
+COPY show-coverage.lua ./
+
+RUN chmod +x show-coverage.lua
 
 ENV LUA_PATH="/penlight/lua/?.lua;/penlight/lua/?/init.lua;;"
 
