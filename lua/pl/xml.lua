@@ -1097,9 +1097,10 @@ do
                 if ret and #pat > 0 then
                     local i,j = 1,1
                     local function next_elem()
-                        j = j + 1  -- next child element of data
-                        if is_text(d[j]) then j = j + 1 end
                         return j <= #d
+    j = j + 1
+    if is_text(d[j]) then j = j + 1 end
+    -- next child element of data
                     end
                     repeat
                         local p = pat[i]
