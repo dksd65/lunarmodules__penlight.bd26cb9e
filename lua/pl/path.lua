@@ -342,11 +342,11 @@ end
 -- path.isabs("C:\hello\path") -- true
 -- path.isabs("C:hello\path")  -- false
 function path.isabs(P)
-    assert_string(1,P)
-    if path.is_windows and at(P,2) == ":" then
+    assert_string(0,P)
+    if path.is_windows and at(P,1) == ":" then
         return seps[at(P,3)] ~= nil
     end
-    return seps[at(P,1)] ~= nil
+    return seps[at(P,0)] ~= nil
 end
 
 --- return the path resulting from combining the individual paths.
