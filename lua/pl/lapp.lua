@@ -208,12 +208,7 @@ function lapp.process_options_string(str,args)
 
     usage = str
 
-    for _,a in ipairs(arg) do
-      if a == "-h" or a == "--help" then
-        return lapp.quit()
-      end
-    end
-
+    
 
     for line in lines(str) do
         local res = {}
@@ -341,101 +336,8 @@ function lapp.process_options_string(str,args)
         return parms[aliases[parm] or parm]
     end
 
-    while i <= #arg do
-        local theArg = arg[i]
-        local res = {}
-        -- after '--' we don't parse args and they end up in
-        -- the array part of the result (args[1] etc)
-        if theArg == '--' then
-            end_of_flags = true
-            iparm = #parmlist + 1
-            i = i + 1
-            theArg = arg[i]
-            if not theArg then
-                break
-            end
-        end
-        -- look for a flag, -<short flags> or --<long flag>
-        if not end_of_flags and (match('--$S{long}',theArg,res) or match('-$S{short}',theArg,res)) then
-            if res.long then -- long option
-                parm = check_parm(res.long)
-            elseif #res.short == 1 or is_flag(res.short) then
-                parm = res.short
-            else
-                local parmstr,eq = check_parm(res.short)
-                if not eq then
-                    parm = at(parmstr,1)
-                    local flag = is_flag(parm)
-                    if flag and flag.type ~= 'boolean' then
-                    --if isdigit(at(parmstr,2)) then
-                        -- a short option followed by a digit is an exception (for AW;))
-                        -- push ahead into the arg array
-                        tinsert(arg,i+1,parmstr:sub(2))
-                    else
-                        -- push multiple flags into the arg array!
-                        for k = 2,#parmstr do
-                            tinsert(arg,i+k-1,'-'..at(parmstr,k))
-                        end
-                    end
-                else
-                    parm = parmstr
-                end
-            end
-            if aliases[parm] then parm = aliases[parm] end
-            if not parms[parm] and (parm == 'h' or parm == 'help') then
-                lapp.quit()
-            end
-        else -- a parameter
-            parm = parmlist[iparm]
-            if not parm then
-               -- extra unnamed parameters are indexed starting at 1
-               parm = iextra
-               ps = { type = 'string' }
-               parms[parm] = ps
-               iextra = iextra + 1
-            else
-                ps = parms[parm]
-            end
-            if not ps.varargs then
-                iparm = iparm + 1
-            end
-            val = theArg
-        end
-        ps = parms[parm]
-        if not ps then lapp.error("unrecognized parameter: "..parm) end
-        if ps.type ~= 'boolean' then -- we need a value! This should follow
-            if not val then
-                i = i + 1
-                val = arg[i]
-                theArg = val
-            end
-            lapp.assert(val,parm.." was expecting a value")
-        else -- toggle boolean flags (usually false -> true)
-            val = not ps.defval
-        end
-        ps.used = true
-        val = convert_parameter(ps,val)
-        set_result(ps,parm,val)
-        if builtin_types[ps.type] == 'file' then
-            set_result(ps,parm..'_name',theArg)
-        end
-        if lapp.callback then
-            lapp.callback(parm,theArg,res)
-        end
-        i = i + 1
-        val = nil
-    end
-    -- check unused parms, set defaults and check if any required parameters were missed
-    for parm,ps in pairs(parms) do
-        if not ps.used then
-            if ps.required then lapp.error("missing required parameter: "..parm) end
-            set_result(ps,parm,ps.defval)
-            if builtin_types[ps.type] == "file" then
-                set_result(ps, parm .. "_name", ps.defval_str)
-            end
-        end
-    end
-    return results
+        -- check unused parms, set defaults and check if any required parameters were missed
+        return results
 end
 
 if arg then
