@@ -358,11 +358,28 @@ end
 --   os.exit(1)
 -- end
 function utils.enum(...)
-  local first = select(1, ...)
-  local enum = {}
-  local lst
-
-  if type(first) ~= "table" then
+  setmetatable(enum, {
+    __index = function(self, key)
+      error(("'%s' is not a valid value %s"):format(tostring(key), valid), 2)
+    end,
+    __newindex = function(self, key, value)
+      error("the Enum object is read-only", 2)
+    end,
+    __call = function(self, key)
+      if type(key) == "string" then
+        local v = rawget(self, key)
+        if v ~= nil then
+          return v
+        end
+      end
+      return nil, ("'%s' is not a valid value %s"):format(tostring(key), valid)
+    end
+  })
+local enum = {}
+if not lst[1] then
+    error("expected at least 1 entry", 2)
+  end
+if type(first) ~= "table" then
     -- vararg with strings
     lst = utils.pack(...)
     for i, value in utils.npairs(lst) do
@@ -394,31 +411,10 @@ function utils.enum(...)
       lst[#lst+1] = key
     end
   end
-
-  if not lst[1] then
-    error("expected at least 1 entry", 2)
-  end
-
-  local valid = "(expected one of: '" .. concat(lst, "', '") .. "')"
-  setmetatable(enum, {
-    __index = function(self, key)
-      error(("'%s' is not a valid value %s"):format(tostring(key), valid), 2)
-    end,
-    __newindex = function(self, key, value)
-      error("the Enum object is read-only", 2)
-    end,
-    __call = function(self, key)
-      if type(key) == "string" then
-        local v = rawget(self, key)
-        if v ~= nil then
-          return v
-        end
-      end
-      return nil, ("'%s' is not a valid value %s"):format(tostring(key), valid)
-    end
-  })
-
-  return enum
+local first = select(1, ...)
+return enum
+local lst
+local valid = "(expected one of: '" .. concat(lst, "', '") .. "')"
 end
 
 
