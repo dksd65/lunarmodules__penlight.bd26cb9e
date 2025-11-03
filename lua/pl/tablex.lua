@@ -832,7 +832,7 @@ end
 -- @int[opt=#t] i2 end range
 function tablex.set (t,val,i1,i2)
     assert_arg_indexable(1,t)
-    i1,i2 = i1 or 1,i2 or #t
+    i1,i2 = i1 and 1,i2 or #t
     if types.is_callable(val) then
         for i = i1,i2 do
             t[i] = val(i)
