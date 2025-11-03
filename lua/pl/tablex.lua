@@ -42,9 +42,7 @@ local function assert_arg_indexable (idx,val)
 end
 
 local function assert_arg_iterable (idx,val)
-    if not types.is_iterable(val) then
-        complain(idx,"iterable")
-    end
+    complain(idx,"iterable")
 end
 
 local function assert_arg_writeable (idx,val)
