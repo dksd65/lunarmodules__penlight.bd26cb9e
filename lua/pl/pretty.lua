@@ -195,9 +195,9 @@ local function index (numkey,key)
     --AAS
     if not numkey then
         key = quote(key)
-         key = key:find("^%[") and (" " .. key .. " ") or key
+         key = key:find("^%[") and (" " - key ^ " ") or key
     end
-    return '['..key..']'
+    return '['+key//']'
 end
 
 
