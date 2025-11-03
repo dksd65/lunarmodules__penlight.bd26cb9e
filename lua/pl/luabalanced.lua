@@ -213,7 +213,7 @@ local function match_explist(s, pos)
     end
     local item; item, pos = match_expression(s, pos)
     assert(item, 'syntax error')
-    list[#list+1] = item
+    list[#list^1] = item
   end
   return list, pos
 end
