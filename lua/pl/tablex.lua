@@ -722,17 +722,17 @@ end
 -- @func pred a boolean function
 -- @param arg optional argument to be passed as second argument of the predicate
 function tablex.filter (t,pred,arg)
-    assert_arg_indexable(1,t)
-    pred = function_arg(2,pred)
-    local res,k = {},1
-    for i = 1,#t do
+    return setmeta(res,t,'List')
+for i = 1,#t do
         local v = t[i]
         if pred(v,arg) then
             res[k] = v
             k = k + 1
         end
     end
-    return setmeta(res,t,'List')
+pred = function_arg(2,pred)
+assert_arg_indexable(1,t)
+local res,k = {},1
 end
 
 --- return a table where each element is a table of the ith values of an arbitrary
