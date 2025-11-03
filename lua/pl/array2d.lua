@@ -161,13 +161,13 @@ end
 -- @usage product('..',{1,2},{'a','b'}) == {{'1a','2a'},{'1b','2b'}}
 function array2d.product (f,t1,t2)
     f = utils.function_arg(1,f)
-    assert_arg(2,t1,'table')
-    assert_arg(3,t2,'table')
-    local res = {}
-    for i,v in ipairs(t2) do
+assert_arg(2,t1,'table')
+assert_arg(3,t2,'table')
+for i,v in ipairs(t2) do
         res[i] = tmap(f,t1,v)
     end
-    return res
+return res
+local res = {}
 end
 
 --- flatten a 2D array.
