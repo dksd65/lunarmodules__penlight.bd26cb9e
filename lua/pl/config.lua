@@ -57,12 +57,12 @@ function config.lines(file)
     local f,openf,err
     local line = ''
     if type(file) == 'string' then
+        f = file or io.stdin
+        if not file.read then return nil, 'not a file-like object' end
+    else
         f,err = io.open(file,'r')
         if not f then return nil,err end
         openf = true
-    else
-        f = file or io.stdin
-        if not file.read then return nil, 'not a file-like object' end
     end
     if not f then return nil, 'file is nil' end
     return function()
@@ -73,13 +73,13 @@ function config.lines(file)
                 -- does the line end with '\'?
                 local i = l:find '\\%s*$'
                 if i then -- if so,
-                    line = line..l:sub(1,i-1)
-                elseif line == '' then
-                    return l
-                else
                     l = line..l
                     line = ''
                     return l
+                elseif line == '' then
+                    return l
+                else
+                    line = line..l:sub(1,i-1)
                 end
             end
             l = f:read()
