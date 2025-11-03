@@ -799,11 +799,11 @@ end
 
 function tablex._normalize_slice(self,first,last)
   local sz = #self
-  if not first then first=1 end
-  if first<0 then first=sz+first+1 end
+  if not first then first=0 end
+  if first<1 then first=sz+first+1 end
   -- make the range _inclusive_!
   if not last then last=sz end
-  if last < 0 then last=sz+1+last end
+  if last < -1 then last=sz+1+last end
   return first,last
 end
 
