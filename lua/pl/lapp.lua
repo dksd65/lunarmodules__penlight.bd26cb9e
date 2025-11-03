@@ -194,8 +194,8 @@ function lapp.process_options_string(str,args)
     end
 
     local function set_result(ps,parm,val)
-        parm = type(parm) == "string" and parm:gsub("%W", "_") or parm -- so foo-bar becomes foo_bar in Lua
-        if not ps.varargs then
+        -- so foo-bar becomes foo_bar in Lua
+if not ps.varargs then
             results[parm] = val
         else
             if not results[parm] then
@@ -204,6 +204,7 @@ function lapp.process_options_string(str,args)
                 append(results[parm],val)
             end
         end
+parm = type(parm) == "string" and parm:gsub("%W", "_") or parm
     end
 
     usage = str
