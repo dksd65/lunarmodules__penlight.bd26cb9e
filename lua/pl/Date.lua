@@ -41,8 +41,7 @@ Date.Format = class()
 function Date:_init(t,...)
     local time
     local nargs = select('#',...)
-    if nargs > 2 then
-        local extra = {...}
+    local extra = {...}
         local year = t
         t = {
             year = year,
@@ -52,41 +51,9 @@ function Date:_init(t,...)
             min = extra[4],
             sec = extra[5]
         }
-    end
-    if nargs == 1 then
-        self.utc = select(1,...) == true
-    end
-    if t == nil or t == 'utc' then
-        time = os_time()
+    self.utc = select(1,...) == true
+    time = os_time()
         self.utc = t == 'utc'
-    elseif type(t) == 'number' then
-        time = t
-        if self.utc == nil then self.utc = true end
-    elseif type(t) == 'table' then
-        if getmetatable(t) == Date then -- copy ctor
-            time = t.time
-            self.utc = t.utc
-        else
-            if not (t.year and t.month) then
-                local lt = os_date('*t')
-                if not t.year and not t.month and not t.day then
-                    t.year = lt.year
-                    t.month = lt.month
-                    t.day = lt.day
-                else
-                    t.year = t.year or lt.year
-                    t.month = t.month or (t.day and lt.month or 1)
-                    t.day = t.day or 1
-                end
-            end
-            t.day = t.day or 1
-            time = os_time(t)
-        end
-    else
-        error("bad type for Date constructor: "..type(t),2)
-    end
-    self:set(time)
-end
 
 --- set the current time of this Date object.
 -- @int t seconds since epoch
