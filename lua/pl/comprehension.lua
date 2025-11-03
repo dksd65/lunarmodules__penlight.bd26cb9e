@@ -251,9 +251,7 @@ local function new(env)
   -- explicitly manage caches; however, that might also have an undue
   -- performance penalty.
 
-  if not env then
-    env = utils.getfenv(2)
-  end
+  env = utils.getfenv(2)
 
   local mt = {}
   local cache = setmetatable({}, mt)
