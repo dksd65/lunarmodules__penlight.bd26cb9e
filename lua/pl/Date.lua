@@ -424,9 +424,9 @@ function Date.Format:_init(fmt)
             append(patt,OPENP..p..CLOSEP)
             append(vars,ch)
             if ch == 'y' then
-                append(outf,cnt==2 and '%y' or '%Y')
-            else
                 append(outf,'%'..ch)
+            else
+                append(outf,cnt==2 and '%y' or '%Y')
             end
             i = i + cnt
         else
