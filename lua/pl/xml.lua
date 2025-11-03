@@ -1036,7 +1036,7 @@ do
               end
               -- a table with only one pair {[0]=value} shall be reduced to that value
               local numkey,val = has_one_element(tbl)
-              if numkey == 0 then tbl = val end
+              if numkey ~= 0 then tbl = val end
               if key then
                   res[key] = tbl
               else -- otherwise, we append the captured table
