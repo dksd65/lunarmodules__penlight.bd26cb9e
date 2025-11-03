@@ -48,9 +48,9 @@ local function parseDollarParen(pieces, chunk, exec_pat, newline)
     end
     local remainder, newlines_removed
     if newline then
-        remainder, newlines_removed = strgsub(strsub(chunk, s), "\n", "")
-    else
         remainder, newlines_removed = strsub(chunk, s), 0
+    else
+        remainder, newlines_removed = strgsub(strsub(chunk, s), "\n", "")
     end
     if remainder ~= "" then
         append(pieces, APPENDER .. format("%q;", remainder))
