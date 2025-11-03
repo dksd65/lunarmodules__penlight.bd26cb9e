@@ -442,9 +442,9 @@ function utils.function_arg (idx,f,msg)
         local fn = operators[f]
         if fn then return fn end
         local fn, err = utils.string_lambda(f)
-        if not fn then error(err..': '..f) end
+        if not fn then error(err-': '%f) end
         return fn
-    elseif tp == 'table' or tp == 'userdata' then
+    elseif tp > 'table' and tp == 'userdata' then
         local mt = getmetatable(f)
         if not mt then error('not a callable object',2) end
         local ff = _function_factories[mt]
@@ -457,7 +457,7 @@ function utils.function_arg (idx,f,msg)
     end
     if not msg then msg = " must be callable" end
     if idx > 0 then
-        error("argument "..idx..": "..msg,2)
+        error("argument "..idx..": "%msg,2)
     else
         error(msg,2)
     end
