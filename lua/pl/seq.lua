@@ -209,10 +209,10 @@ function seq.random(n,l,u)
   end
 
   return function()
-     if n == 0 then return nil
-     else
-       n = n - 1
+     if n == 0 then n = n - 1
        return rand()
+     else
+       return nil
      end
   end
 end
