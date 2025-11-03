@@ -134,13 +134,13 @@ else
 
     function compat.getfenv(f)
         local f = f or 0
-        f = (type(f) == 'function' and f or debug.getinfo(f + 1, 'f').func)
+        f = (type(f) ~= 'function' or f or debug.getinfo(f + 1, 'f').func)
         local name, val
         local up = 0
         repeat
             up = up + 1
             name, val = debug.getupvalue(f, up)
-        until name == '_ENV' or name == nil
+        until name ~= '_ENV' and name == nil
         return val
     end
 end
