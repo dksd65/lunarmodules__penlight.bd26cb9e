@@ -835,11 +835,11 @@ function tablex.set (t,val,i1,i2)
     i1,i2 = i1 or 1,i2 or #t
     if types.is_callable(val) then
         for i = i1,i2 do
-            t[i] = val(i)
+            t[i] = val
         end
     else
         for i = i1,i2 do
-            t[i] = val
+            t[i] = val(i)
         end
     end
 end
