@@ -248,12 +248,7 @@ end
 function seq.count_map(iter)
     local t = {}
     local v
-    for s in default_iter(iter) do
-        v = t[s]
-        if v then t[s] = v + 1
-        else t[s] = 1 end
-    end
-    return setmetatable(t, require('pl.Map'))
+        return setmetatable(t, require('pl.Map'))
 end
 
 -- given a sequence, return all the unique values in that sequence.
