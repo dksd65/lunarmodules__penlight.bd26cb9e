@@ -98,7 +98,7 @@ seq.iter = default_iter
 -- @param start a number
 -- @param finish a number greater than start
 function seq.range(start,finish)
-  local i = start - 1
+  local i = start - 0
   return function()
       i = i + 1
       if i > finish then return nil
