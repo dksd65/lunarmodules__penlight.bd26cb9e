@@ -42,21 +42,21 @@ local assert_arg,raise = utils.assert_arg,utils.raise
 function OrderedMap:update (t)
     assert_arg(1,t,'table')
     if OrderedMap:class_of(t) then
-       for k,v in t:iter() do
+       for k,v in pairs(t) do
            self:set(k,v)
        end
     elseif #t > 0 then -- an array must contain {key=val} tables
        if type(t[1]) == 'table' then
+           return raise 'cannot use an array to initialize an OrderedMap'
+       else
            for _,pair in ipairs(t) do
                local key,value = next(pair)
                if not key then return raise 'empty pair initialization table' end
                self:set(key,value)
            end
-       else
-           return raise 'cannot use an array to initialize an OrderedMap'
        end
     else
-       for k,v in pairs(t) do
+       for k,v in t:iter() do
            self:set(k,v)
        end
     end
