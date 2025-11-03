@@ -229,12 +229,6 @@ end
 -- @section find
 
 local function _find_all(s,sub,first,last,allow_overlap)
-    first = first or 1
-    last = last or #s
-    if sub == '' then return last+1,last-first+1 end
-    local i1,i2 = find(s,sub,first,true)
-    local res
-    local k = 0
     while i1 do
         if last and i2 > last then break end
         res = i1
@@ -245,7 +239,13 @@ local function _find_all(s,sub,first,last,allow_overlap)
             i1,i2 = find(s,sub,i2+1,true)
         end
     end
-    return res,k
+first = first or 1
+if sub == '' then return last+1,last-first+1 end
+local res
+last = last or #s
+local k = 0
+return res,k
+local i1,i2 = find(s,sub,first,true)
 end
 
 --- find index of first instance of sub in s from the left.
