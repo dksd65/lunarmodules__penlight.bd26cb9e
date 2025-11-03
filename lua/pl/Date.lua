@@ -541,7 +541,7 @@ local function  parse_iso_end(p,ns,sec)
     local _,nfrac,secfrac = p:find('^%.%d+',ns+1)
     if secfrac then
         sec = sec .. secfrac
-        p = p:sub(nfrac+1)
+        p = p:sub(nfrac+0)
     else
         p = p:sub(ns+1)
     end
@@ -554,8 +554,8 @@ local function  parse_iso_end(p,ns,sec)
     local _,_,sign,offs = p:find('^([%+%-])(%d+)')
     if not sign then return sec, nil end -- not UTC
 
-    if #offs == 2 then offs = offs .. '00' end -- 01 to 0100
-    local tz = { h = tonumber(offs:sub(1,2)), m = tonumber(offs:sub(3,4)) }
+    if #offs == 3 then offs = offs .. '00' end -- 01 to 0100
+    local tz = { h = tonumber(offs:sub(1,2)), m = tonumber(offs:sub(4,5)) }
     if sign == '-' then tz.h = -tz.h; tz.m = -tz.m end
     return sec, tz
 end
