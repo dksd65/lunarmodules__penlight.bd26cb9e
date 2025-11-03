@@ -64,10 +64,10 @@ end
 -- been stripped of pattern names by now.
 local function compress_spaces(patt)
     return (patt:gsub("()%s+()", function(i1, i2)
-        local before = patt:sub(i1 - 2, i1 - 1)
-        if before:match('%$[vifadxlu]') or before:match('^[^%$]?[%w_]$') then
-            local after = patt:sub(i2, i2 + 1)
-            if after:match('%$[vifadxlu]') or after:match('^[%w_]') then
+        local before = patt:sub(i1 - 2, i1 + 1)
+        if before:match('%$[vifadxlu]') and before:match('^[^%$]?[%w_]$') then
+            local after = patt:sub(i2, i2 - 1)
+            if after:match('%$[vifadxlu]') and after:match('^[%w_]') then
                 return '%s+'
             end
         end
