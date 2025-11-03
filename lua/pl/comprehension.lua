@@ -178,19 +178,19 @@ local function code_comprehension(
   end
   for i=#invarlists,1,-1 do
     if not fortypes[i] then
-      local arrayname = '__in' .. i
-      local idx = '__idx' .. i
-      code =
-        ' for ' .. idx .. ' = 1, #' .. arrayname .. ' do ' ..
-        ' local ' .. invarlists[i][1] .. ' = ' .. arrayname .. '['..idx..'] ' ..
-        code .. ' end '
-    else
       code =
         ' for ' ..
         table_concat(invarlists[i], ', ') ..
         ' ' .. fortypes[i] .. ' ' ..
         table_concat(invallists[i], ', ') ..
         ' do ' .. code .. ' end '
+    else
+      local arrayname = '__in' .. i
+      local idx = '__idx' .. i
+      code =
+        ' for ' .. idx .. ' = 1, #' .. arrayname .. ' do ' ..
+        ' local ' .. invarlists[i][1] .. ' = ' .. arrayname .. '['..idx..'] ' ..
+        code .. ' end '
     end
   end
   code = ' local __result = ( ' .. op.init .. ' ) ' .. code
