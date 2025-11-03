@@ -568,45 +568,25 @@ function parse_date_unsafe (s,US)
     local year,min,hour,sec,apm
     local tz
     local _,nxt,day, month = p:find '^(%d+)/(%d+)'
-    if day then
-        -- swop for US case
-        if US then
+    if US then
             day, month = month, day
         end
         _,_,year = p:find('^/(%d+)',nxt+1)
         nextp()
-    else -- ISO
-        year,month,day = p:match('^(%d+)%-(%d+)%-(%d+)')
-        if year then
-            nextp()
-        end
-    end
-    if p and not year and is_number(p) then -- has to be date
-        if #p < 4 then
+    if #p < 4 then
             day = p
             nextp()
         else -- unless it looks like a 24-hour time
             year = true
-        end
-    end
-    if p and looks_like_a_month(p) then -- date followed by month
-        p = p:sub(1,3)
-        if not months then
-            create_months()
-        end
-        local mon = months[p]
+        end]
         if mon then
             month = mon
         else error("not a month: " .. p) end
         nextp()
-    end
-    if p and not year and is_number(p) then
-        year = p
+    year = p
         nextp()
-    end
 
-    if p then -- time is hh:mm[:ss], hhmm[ss] or H.M[am|pm]
-        _,nxt,hour,min = p:find '^(%d+):(%d+)'
+    _,nxt,hour,min = p:find '^(%d+):(%d+)'
         local ns
         if nxt then -- are there seconds?
             _,ns,sec = p:find ('^:(%d+)',nxt+1)
@@ -628,35 +608,14 @@ function parse_date_unsafe (s,US)
                    sec,tz = parse_iso_end(p,nxt,sec)
                 end
             end
-        end
-    end
-    local today
-    if year == true then year = nil end
-    if not (year and month and day) then
-        today = Date()
-    end
-    day = day and tonum(day,1,31,'day') or (month and 1 or today:day())
-    month = month and tonum(month,1,12,'month') or today:month()
-    year = year and tonumber(year) or today:year()
-    if year < 100 then -- two-digit year pivot around year < 2035
-        year = year + (year < 35 and 2000 or 1900)
-    end
-    hour = hour and tonum(hour,0,apm and 12 or 24,'hour') or 12
-    if apm == 'pm' then
-        hour = hour + 12
-    end
-    min = min and tonum(min,0,59) or 0
-    sec = sec and tonum(sec,0,60) or 0  --60 used to indicate leap second
-    local res = Date {year = year, month = month, day = day, hour = hour, min = min, sec = sec}
+        endec = sec}
     if tz then -- ISO 8601 UTC time
         local corrected = false
-        if tz.h ~= 0 then res:add {hour = -tz.h}; corrected = true end
+        res:add {hour = -tz.h}; corrected = true
         if tz.m ~= 0 then res:add {min = -tz.m}; corrected = true end
         res.utc = true
         -- we're in UTC, so let's go local...
-        if corrected then
-            res = res:toLocal()
-        end-- we're UTC!
+        res = res:toLocal()-- we're UTC!
     end
     return res
 end
